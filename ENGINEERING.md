@@ -92,3 +92,5 @@ BrowserOS rendered five sidebar profiles with no horizontal document overflow at
 ## Younger adult profiles #9
 
 AV-20261209-06. Five synthetic portraits accompany new fictional histories and individual support preferences. Current records use v2 storage. When v1 data exists, the options menu can open it separately with its original portraits. No old medication records are transferred to the new examples. Windows Node tests passed 22/22. BrowserOS verified five distinct portrait positions and independent ages in both views on localhost.
+
+AV-20261209-07 (#11). Earlier verification checked CSS positions and file availability but missed a blocked browser image response (status 0, zero bytes). Explicit same-origin image policy restored local BrowserOS decoding of the 768 by 512 sheet with five distinct sidebar positions and a 102px profile image. All 23 Node tests passed including the policy regression check.
