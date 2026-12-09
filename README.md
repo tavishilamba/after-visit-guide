@@ -2,7 +2,9 @@
 
 ## Staff handover for five residents
 
-**[Open the apartment handover board](https://tavishilamba.github.io/after-visit-guide/handover.html)** to see what happened on the previous shift and what still needs attention. Select a resident to see conditions, allergies, support needs, medication list, history and next of kin.
+**[Open the care dashboard](https://tavishilamba.github.io/after-visit-guide/handover.html)** to see open tasks, medicine checks and upcoming visits. Select a portrait for the resident’s medical history, medicines, family contacts, calendar and handover. The portraits and names are fictional.
+
+Use **Medications** for outstanding checks and recorded outcomes, **Calendar** to filter visits by date, and **Handover** to review outstanding tasks, notes and completed work. **Print handover** collects the current resident’s records or the whole apartment when viewing a shared page.
 
 1. Select Sam, choose **Add entry**, and add a task to confirm transport. Use a fictional staff name.
 2. Reopen the board in the same browser. Select **Update status** to record the outcome. Completed work appears with the staff name and time.
