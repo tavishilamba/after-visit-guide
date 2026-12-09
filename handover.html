@@ -6,9 +6,9 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Resident profiles · After Visit</title>
-  <link rel="stylesheet" href="handover.css?v=7">
-  <script defer src="residents.js"></script>
-  <script defer src="handover.js?v=7"></script>
+  <link rel="stylesheet" href="handover.css?v=9">
+  <script defer src="residents.js?v=9"></script>
+  <script defer src="handover.js?v=9"></script>
 </head>
 <body>
 <aside>
@@ -22,6 +22,7 @@
     <span id="date"></span><span class="demo">Fictional demo</span>
     <details id="more"><summary aria-label="More options">•••</summary>
       <div><a href="index.html">Patient guide ↗</a>
+        <a hidden id="switchProfiles" href="?profiles=previous">Earlier saved profiles</a>
         <button id="print">Print handover</button>
         <button id="reset">Reset demo records</button>
       </div>
