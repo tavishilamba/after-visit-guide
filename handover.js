@@ -1,6 +1,8 @@
 'use strict';
 const byId = id => document.getElementById(id);
-const key = 'after-visit.fictional-residents.v1';
+const previousKey = 'after-visit.fictional-residents.v1';
+const previous = new URLSearchParams(location.search).get('profiles') === 'previous';
+const key = previous ? previousKey : 'after-visit.fictional-residents.v2';
 const profileFields = {
   name:'Name', age:'Age', conditions:'Current conditions', history:'Medical history',
   allergies:'Allergies', medication:'Medicines on file', support:'Support and preferences',
@@ -26,6 +28,19 @@ function button(text, action) {
 }
 function load() {
   snapshot = localStorage.getItem(key);
+  if (previous && !snapshot) {
+    location.replace('handover.html');
+    return;
+  }
+  const switcher = byId('switchProfiles');
+  switcher.hidden = !localStorage.getItem(previousKey);
+  if (previous) {
+    document.body.classList.add('previous');
+    document.querySelector('.demo').textContent = 'Earlier demo';
+    switcher.href = 'handover.html';
+    switcher.textContent = 'Current profiles';
+    byId('reset').hidden = true;
+  }
   people = snapshot ? JSON.parse(snapshot) : Residence.example();
   if (!Array.isArray(people) || people.length !== 5) throw Error('Invalid demo data.');
   render();

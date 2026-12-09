@@ -3,6 +3,12 @@ const assert = require('node:assert/strict');
 const home = require('../residents');
 const people = home.example(new Date(2026,11,31,12));
 const medicine = people[0].entries[1];
+test('the five younger adults have distinct support preferences and histories', () => {
+  assert.deepEqual(people.map(person => person.age), [38,24,34,29,27]);
+  for (const field of ['history','support','kin']) {
+    assert.equal(new Set(people.map(person => person[field])).size,5);
+  }
+});
 test('five independent profiles and chronological rollover', () => {
   assert.equal(new Set(people.map(p => p.name)).size, 5);
   assert.equal(home.outstanding(people[0]).at(-1).when, '2027-01-01T10:00');
