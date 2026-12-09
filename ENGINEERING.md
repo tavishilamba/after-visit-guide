@@ -76,3 +76,9 @@ ADR-002 (accepted for demonstration). A separate page uses a browser-local snaps
 |RES-03|Add tasks, notes and GP, hospital, doctor and family appointments. Retain completed tasks for the next shift.|Browser task round trip and chronology tests. Individual visit types share one form.|
 
 AV-20261209-03. Windows, Node 24, local BrowserOS. Both test files passed (21/21). A second tab saw Taylor’s pickup task for Sam, and Alex completed it with both timestamps visible. An unknown atorvastatin outcome created a separate review task. The first automation attempt called an unsupported select method, then succeeded using selectOption. Print output, clinical use, sustained storage capacity and independent accessibility assessment remain unverified. Next review the workflow with care staff using synthetic data, especially correction of mistaken entries and shift ownership.
+
+## Dashboard update #5
+
+AV-20261209-04. The apartment dashboard reuses the existing storage key and outcome model. Five synthetic portraits use a locally served JPEG contact sheet. Profile tabs and date filtering change the view only. The print handler renders the complete scope for one resident or the shared apartment.
+
+Windows, Node 24 and BrowserOS. All 21 checks passed. At 375 and 1351 CSS pixels all five cards rendered with no document overflow. The family and medication tabs showed Amina's data and the medicine form selected the correct resident and type. A fictional task saved on Ruth's profile and appeared in the list. These were simulated viewport checks. Physical device and printer testing remain open.
