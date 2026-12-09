@@ -71,7 +71,7 @@ function render() {
     row.className = '';
     row.setAttribute('aria-pressed',String(selected === index));
     const caption = element('span','');
-    caption.append(element('b',name),element('span',open + ' open tasks · ' + meds + ' unconfirmed meds'));
+    caption.append(element('b',name),element('span','Open tasks: ' + open + ' · Checks to log: ' + meds));
     row.append(element('span',initials,'initials'),caption);
     roster.append(row);
   }
