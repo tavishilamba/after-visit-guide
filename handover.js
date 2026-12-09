@@ -7,7 +7,7 @@ const profileFields = {
   kin:'Next of kin and relationship', phone:'Contact number'
 };
 let people;
-let selected = -1;
+let selected = 0;
 let snapshot;
 const now = () => Residence.localDate(new Date());
 function format(value) {
@@ -30,30 +30,10 @@ function load() {
   if (!Array.isArray(people) || people.length !== 5) throw Error('Invalid demo data.');
   render();
 }
-const pages = ['Dashboard','Residents','Medications','Calendar','Handover'];
-const symbols = [
-  'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
-  'M15 21v-2a6 5 0 0 0-12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M17 4q6 3 0 7 M18 15q4 1 3 6',
-  'M4 12 12 4a5.65 5.65 0 0 1 8 8l-8 8a5.65 5.65 0 0 1-8-8z M8 8l8 8',
-  'M3 5h18v16H3z M7 3v4 M17 3v4 M3 10h18 M8 15h2 M14 15h2',
-  'M8 5H4v16h16V5h-4 M8 3h8v4H8z M8 14l3 3 5-6'
-];
-function icon(index) {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns,'svg');
-  svg.setAttribute('viewBox','0 0 24 24');
-  svg.setAttribute('aria-hidden','true');
-  const path = document.createElementNS(ns,'path');
-  path.setAttribute('d',symbols[index]);
-  svg.append(path);
-  return svg;
-}
-let page = 'Dashboard';
 let tab = 'Overview';
 let dateFilter = '';
 let printing = false;
-function navigate(destination,index = -1) {
-  page = destination;
+function choose(index) {
   selected = index;
   tab = 'Overview';
   dateFilter = '';
@@ -62,10 +42,12 @@ function navigate(destination,index = -1) {
   byId('heading').focus({preventScroll:true});
   window.scrollTo(0,0);
 }
-pages.forEach((label,index) => {
-  const link = button(label,() => navigate(label));
-  link.prepend(icon(index));
-  byId('navigation').append(link);
+byId('all').onclick = () => choose(-1);
+byId('more').addEventListener('click', event => {
+  if (event.target.closest('button')) byId('more').open = false;
+});
+document.addEventListener('click', event => {
+  if (!byId('more').contains(event.target)) byId('more').open = false;
 });
 function portrait(index) {
   const face = element('span','','face face' + index);
@@ -73,14 +55,11 @@ function portrait(index) {
   return face;
 }
 function residentCard(person,index) {
-  const card = button('',() => navigate('Residents',index));
+  const card = button('',() => choose(index));
   card.className = 'resident';
-  const pending = Residence.outstanding(person);
-  const count = pending.filter(item => item.kind === 'Task').length;
-  const detail = 'Room ' + (index + 1) + ' · Age ' + person.age;
-  const tag = count ? count + (count === 1 ? ' open task' : ' open tasks') : 'Tasks clear';
-  card.append(portrait(index),element('b',person.name),element('span',detail,'meta'),
-    element('span',tag,count ? 'tag lilac' : 'tag green'));
+  card.setAttribute('aria-pressed',String(selected === index));
+  card.setAttribute('aria-label', person.name);
+  card.append(portrait(index),element('span',person.name));
   return card;
 }
 function showEntry({entry,index,position}) {
@@ -92,7 +71,7 @@ function showEntry({entry,index,position}) {
     ['Declined','Not given','Unknown'].includes(status) ? 'red' :
     status === 'Unconfirmed' ? 'amber' : status === 'Open' ? 'lilac' : 'blue';
   if (selected === -1) {
-    const link = button(people[index].name,() => navigate('Residents',index));
+    const link = button(people[index].name,() => choose(index));
     const photo = button('',link.onclick);
     photo.setAttribute('aria-label','Open ' + people[index].name);
     photo.append(portrait(index));
@@ -118,33 +97,28 @@ function showEntry({entry,index,position}) {
 }
 function render() {
   const person = people[selected];
-  const dashboard = page === 'Dashboard';
-  const section = printing ? 'Overview' : person ? tab : page;
-  const date = new Date();
-  byId('date').textContent = date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  for (const [i,link] of [...byId('navigation').children].entries()) {
-    link.setAttribute('aria-pressed',String(pages[i] === page));
-  }
-  byId('heading').textContent = person ? person.name : dashboard ? 'Shift overview' : page;
-  if (person) byId('heading').prepend(portrait(selected));
-  byId('subtitle').textContent = person ? 'Room ' + (selected + 1) + ' · Age ' + person.age : {
-    Dashboard:'Care and upcoming visits across the apartment.',
-    Residents:'Select a resident to see their care record.',
-    Medications:'Scheduled checks and recorded outcomes.',
-    Calendar:'GP, doctor, hospital and family visits.',
-    Handover:'Open tasks, notes and completed work.'
-  }[page];
+  const section = printing ? 'Overview' : tab;
+  byId('date').textContent = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  byId('all').setAttribute('aria-pressed',String(!person));
+  byId('heading').textContent = person ? person.name : 'All residents';
+  byId('identity').querySelector('.face')?.remove();
+  if (person) byId('identity').prepend(portrait(selected));
+  byId('subtitle').textContent = person ? 'Age ' + person.age : 'Shift handover';
   byId('edit').hidden = !person;
-  byId('residents').hidden = !!person || !['Dashboard','Residents'].includes(page);
   byId('roster').replaceChildren(...people.map(residentCard));
   const tabs = byId('tabs');
   tabs.replaceChildren();
-  if (person) {
-    for (const label of ['Overview','Medical history','Medications','Family','Calendar','Handover']) {
-      const control = button(label,() => { tab = label; dateFilter = ''; render(); });
-      control.setAttribute('aria-pressed',String(tab === label));
-      tabs.append(control);
-    }
+  const labels = person ? ['Overview','Medical history','Medications','Family','Calendar','Handover']
+                        : ['Overview','Medications','Calendar','Handover'];
+  for (const label of labels) {
+    const control = button(label,() => {
+      tab = label;
+      dateFilter = '';
+      render();
+      tabs.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    });
+    control.setAttribute('aria-pressed',String(tab === label));
+    tabs.append(control);
   }
   const profile = byId('profile');
   profile.replaceChildren();
@@ -169,28 +143,12 @@ function render() {
   const visits = open.filter(row => !['Medicine','Task'].includes(row.entry.kind));
   const checks = open.filter(row => row.entry.kind === 'Medicine');
   const tasks = open.filter(row => row.entry.kind === 'Task');
-  const metrics = byId('metrics');
-  metrics.replaceChildren();
-  if (dashboard) {
-    const counts = [people.length,checks.length,visits.length,tasks.length];
-    ['Residents','Checks to log','Planned visits','Open tasks'].forEach((name,i) => {
-      const metric = button('',() => navigate(pages[i+1]));
-      metric.className = 'metric';
-      const symbol = element('span','',['blue','amber','green','lilac'][i]);
-      symbol.append(icon(i+1));
-      const value = element('span','');
-      value.append(element('b',counts[i]),name);
-      metric.append(symbol,value);
-      metrics.append(metric);
-    });
-  }
   const lists = byId('lists');
-  lists.className = dashboard ? 'overview' : '';
   lists.replaceChildren();
-  function group(label,items,destination) {
+  function group(label,items) {
     const panel = element('section','');
     const title = element('h2',label);
-    if (dashboard) title.append(button('View all →',() => navigate(destination)));
+    if (!items.length && section === 'Overview' && !printing) return;
     panel.append(title);
     if (items.length) {
       for (const item of items) panel.append(showEntry(item));
@@ -206,14 +164,14 @@ function render() {
     filter.append(input);
     lists.append(filter,button('All dates',() => { dateFilter = ''; render(); }));
   }
-  if (dashboard || section === 'Overview' || section === 'Handover') group('Open tasks',tasks,'Handover');
-  if (dashboard || ['Overview','Calendar','Family'].includes(section)) {
+  if (section === 'Overview' || section === 'Handover') group('Open tasks',tasks);
+  if (['Overview','Calendar','Family'].includes(section)) {
     group('Appointments & visits',visits.filter(({entry}) =>
-      (printing || !dateFilter || entry.when.startsWith(dateFilter)) && (section !== 'Family' || entry.kind === 'Family')),'Calendar');
+      (printing || !dateFilter || entry.when.startsWith(dateFilter)) && (section !== 'Family' || entry.kind === 'Family')));
   }
-  if (dashboard || ['Medications','Overview'].includes(section)) group('Medication checks',checks,'Medications');
-  if (dashboard || section === 'Handover' || section === 'Overview') {
-    group('Handover notes',closed.filter(row => row.entry.kind === 'Note'),'Handover');
+  if (['Medications','Overview'].includes(section)) group('Medication checks',checks);
+  if (section === 'Handover' || section === 'Overview') {
+    group('Handover notes',closed.filter(row => row.entry.kind === 'Note'));
   }
   if (printing || section === 'Medications') group('Recorded outcomes',closed.filter(row => row.entry.kind === 'Medicine'));
   if (printing || section === 'Handover') group('Completed and cancelled work',closed.filter(row => !['Medicine','Note'].includes(row.entry.kind)));
@@ -236,7 +194,7 @@ function input(name, label, value = '', options = {}) {
 }
 function openEditor(index, title, submit, change) {
   const original = snapshot;
-  byId('context').textContent = (people[index]?.name || 'APARTMENT 1') + ' · FICTIONAL ONLY';
+  byId('context').textContent = (people[index]?.name || 'ALL RESIDENTS') + ' · FICTIONAL ONLY';
   byId('editorHeading').textContent = title;
   byId('fields').replaceChildren();
   byId('error').textContent = '';
@@ -311,10 +269,10 @@ byId('add').onclick = () => {
     return next;
   });
   const resident = input('resident','Resident','',{values:['']});
-  people.forEach((person,index) => resident.add(new Option(person.name + ' · Room ' + (index+1),String(index))));
+  people.forEach((person,index) => resident.add(new Option(person.name,String(index))));
   if (selected >= 0) resident.value = String(selected);
   const defaults = {Medications:'Medicine',Calendar:'GP',Family:'Family',Handover:'Note'};
-  const kind = input('kind','Type',defaults[selected < 0 ? page : tab] || 'Task',{values:['Task','Note','Medicine','GP','Doctor','Hospital','Family','Other visit']});
+  const kind = input('kind','Type',defaults[tab] || 'Task',{values:['Task','Note','Medicine','GP','Doctor','Hospital','Family','Other visit']});
   const title = input('title','Details or medicine name','',{long:true});
   const when = input('when','Date and time on this device',now(),{type:'datetime-local'});
   kind.onchange = () => {

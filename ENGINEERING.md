@@ -82,3 +82,9 @@ AV-20261209-03. Windows, Node 24, local BrowserOS. Both test files passed (21/21
 AV-20261209-04. The apartment dashboard reuses the existing storage key and outcome model. Five synthetic portraits use a locally served JPEG contact sheet. Profile tabs and date filtering change the view only. The print handler renders the complete scope for one resident or the shared apartment.
 
 Windows, Node 24 and BrowserOS. All 21 checks passed. At 375 and 1351 CSS pixels all five cards rendered with no document overflow. The family and medication tabs showed Amina's data and the medicine form selected the correct resident and type. A fictional task saved on Ruth's profile and appeared in the list. These were simulated viewport checks. Physical device and printer testing remain open.
+
+## Resident sidebar #7
+
+AV-20261209-05. The handover opens on Sam and preserves the stored profiles. Five resident links remain in the left sidebar at all widths. All residents opens the shared view. The optional actions menu contains print and reset. The earlier tile layout was retired.
+
+BrowserOS rendered five sidebar profiles with no horizontal document overflow at 360, 795 and 1351 CSS pixels. Verified switching to Amina, finding Leila under Family, then opening shared completed work via All residents and Handover. Node syntax checks and 21 automated tests passed locally.

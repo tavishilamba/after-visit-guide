@@ -5,33 +5,35 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Care dashboard · After Visit</title>
-  <link rel="stylesheet" href="handover.css">
+  <title>Resident profiles · After Visit</title>
+  <link rel="stylesheet" href="handover.css?v=7">
   <script defer src="residents.js"></script>
-  <script defer src="handover.js"></script>
+  <script defer src="handover.js?v=7"></script>
 </head>
 <body>
 <aside>
-  <div class="brand"><span aria-hidden="true">✚</span>After Visit</div>
-  <nav id="navigation" aria-label="Care workspace"></nav>
-  <div class="utilities">
-    <a href="index.html">Patient guide ↗</a>
-    <button id="print">Print handover</button>
-    <button id="reset">Reset demo records</button>
-  </div>
+  <a class="brand" href="index.html" aria-label="After Visit patient guide"><span aria-hidden="true">✚</span><b>After Visit</b></a>
+  <h2>Residents</h2>
+  <nav id="roster" aria-label="Resident profiles"></nav>
+  <button id="all">All residents</button>
 </aside>
 <main>
-  <header><strong>Apartment 1</strong><span id="date"></span><span class="demo">Staff demo</span></header>
+  <header>
+    <span id="date"></span><span class="demo">Fictional demo</span>
+    <details id="more"><summary aria-label="More options">•••</summary>
+      <div><a href="index.html">Patient guide ↗</a>
+        <button id="print">Print handover</button>
+        <button id="reset">Reset demo records</button>
+      </div>
+    </details>
+  </header>
   <div class="content">
     <p id="notice" role="status"></p>
     <div class="titlebar">
-      <div><h1 id="heading" tabindex="-1">Dashboard</h1>
-      <p id="subtitle"></p></div>
+      <div id="identity"><h1 id="heading" tabindex="-1">Resident profile</h1><p id="subtitle"></p></div>
       <button class="text" id="edit" hidden>Edit profile</button>
       <button class="primary" id="add">＋ Add entry</button>
     </div>
-    <div id="metrics"></div>
-    <div id="residents"><h2>Residents</h2><div id="roster"></div></div>
     <div id="tabs"></div>
     <div id="profile"></div>
     <div id="lists"></div>

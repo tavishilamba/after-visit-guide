@@ -2,9 +2,9 @@
 
 ## Staff handover for five residents
 
-**[Open the care dashboard](https://tavishilamba.github.io/after-visit-guide/handover.html)** to see open tasks, medicine checks and upcoming visits. Select a portrait for the resident’s medical history, medicines, family contacts, calendar and handover. The portraits and names are fictional.
+**[Open the resident profiles](https://tavishilamba.github.io/after-visit-guide/handover.html)** to see Sam’s profile. Choose any of the five people in the left sidebar to see their medical history, medicines, family contacts, calendar and handover. The portraits and names are fictional.
 
-Use **Medications** for outstanding checks and recorded outcomes, **Calendar** to filter visits by date, and **Handover** to review outstanding tasks, notes and completed work. **Print handover** collects the current resident’s records or the whole apartment when viewing a shared page.
+Select **All residents** for the shared view. Use **Medications** for outstanding checks and recorded outcomes, **Calendar** to filter visits by date, and **Handover** to review outstanding tasks, notes and completed work. The **•••** menu offers printing and a demo reset.
 
 1. Select Sam, choose **Add entry**, and add a task to confirm transport. Use a fictional staff name.
 2. Reopen the board in the same browser. Select **Update status** to record the outcome. Completed work appears with the staff name and time.
