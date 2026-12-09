@@ -43,7 +43,8 @@ function showEntry({entry, index, position}) {
   info.append(element('span', entry.status, caution ? 'tag attention' : 'tag'));
   if (selected === -1) info.append(button(people[index].name, () => choose(index)));
   info.append(element('p', entry.kind + ' · ' + entry.title));
-  info.append(element('div', format(entry.when), 'meta'));
+  const dateLabel = entry.kind === 'Note' ? 'Written ' : 'Scheduled ';
+  info.append(element('div', dateLabel + format(entry.when), 'meta'));
   if (entry.note) info.append(element('p',entry.note));
   if (entry.createdBy) info.append(element('div', 'Added by ' + entry.createdBy + ' · ' + format(entry.created), 'meta'));
   if (entry.staff) info.append(element('div','Recorded by ' + entry.staff + ' · ' + format(entry.recorded),'meta'));
