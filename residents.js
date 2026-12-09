@@ -1,5 +1,53 @@
 'use strict';
 const Residence = (() => {
+  const histories = [
+    ['Sam Patel', [
+      ['2012-03-18', 'Loss of family support', 'Sam recalls that his parents asked him to leave home and stopped answering his calls. He stayed with friends until he ran out of places to stay.'],
+      ['2012-05-02', 'Sleeping rough', 'Sam told an outreach worker he had been sleeping outside for several weeks. He said broken promises made it hard to trust offers of help.'],
+      ['2012-09-14', 'First drug use', 'Sam dates the start of his drug use to this period. He recalls using drugs to cope with fear and sleepless nights.'],
+      ['2013-02-07', 'Emergency care', 'An emergency department record describes an admission after Sam became unwell following drug use. He left hospital with no stable address.'],
+      ['2014-06-23', 'A regular contact', 'Sam moved into supported housing. He agreed to meet the same recovery worker each week and wanted advance notice of staff changes.'],
+      ['2022-11-09', 'Road accident', 'Sam described nightmares and avoiding car journeys after an accident. A later mental health assessment recorded PTSD.'],
+      ['2025-04-16', 'Contact with Mira', 'Sam resumed contact with his sister Mira. He chose her as his family contact and asked staff to speak with him before contacting other relatives.'],
+      ['2026-12-03', 'Support review', 'Sam asked for written plans and a clear explanation if arrangements change. He wants to decide on the day whether someone accompanies him to the GP.']
+    ]],
+    ['Ruth Evans', [
+      ['2022-08-12', 'First recovery appointment', 'Ruth told her GP that her drug use had become difficult to manage. She accepted a referral to a local recovery service.'],
+      ['2023-04-20', 'Pregnancy support', 'Ruth met her midwife and recovery worker to discuss her pregnancy, housing and what support would be available after the birth.'],
+      ['2023-10-06', 'Birth of her baby', 'Ruth gave birth in hospital. She asked her brother Ben to be her contact during the admission.'],
+      ['2023-10-11', 'Baby placed in foster care', 'Children’s services arranged foster care after an assessment raised concerns about ongoing drug use and Ruth’s ability to provide consistent, safe care at that time. Ruth described the separation as devastating.'],
+      ['2023-11-17', 'Past self-harm', 'Ruth disclosed that she had harmed herself after the separation. A mental health practitioner met with her and they wrote a support plan together.'],
+      ['2024-02-08', 'Support after family contact', 'Ruth said contact visits could bring up grief. She asked for a private check-in afterwards and the choice to talk or have quiet time.'],
+      ['2025-09-15', 'Return to college', 'Ruth started a college course and arranged weekly meetings with her recovery worker around classes.'],
+      ['2026-12-02', 'Support review', 'Ruth asked staff to check in privately after class and let her decide when to discuss her child. She wants staff to ask before sharing personal information with visitors.']
+    ]],
+    ['Amina Khan', [
+      ['2018-06-04', 'First contact with mental health services', 'Amina told her GP that hearing voices was making it difficult to concentrate at work. She asked her sister Leila to attend the first appointment.'],
+      ['2019-03-26', 'Specialist assessment', 'A community psychiatry assessment recorded schizophrenia. Amina requested a written summary so she could read it at home.'],
+      ['2024-08-19', 'Hospital admission', 'Amina agreed to a hospital stay after a period of distress and little sleep. She found busy meetings overwhelming.'],
+      ['2024-09-12', 'Return home', 'The discharge meeting included Amina and her community nurse. They agreed who would visit and when.'],
+      ['2026-11-27', 'Preparing for the next review', 'Amina would like a quiet meeting with one person speaking at a time. She wants to choose whether Leila joins her for each appointment.']
+    ]],
+    ['Leo Brooks', [
+      ['2019-05-21', 'Asthma review', 'Leo’s GP recorded asthma. Leo asked for appointments that fitted around his work shifts.'],
+      ['2023-10-02', 'Change in sleep', 'Leo reported waking repeatedly after moving to rotating shifts. He described feeling exhausted on the journey home.'],
+      ['2024-01-18', 'GP assessment', 'The GP recorded insomnia. Leo chose to keep a sleep diary and bring it to his next visit.'],
+      ['2025-06-11', 'Impact on daily life', 'Leo said he had missed morning appointments after difficult nights. He requested short text reminders and later appointments.'],
+      ['2026-12-01', 'Home visit preparation', 'Leo wants to discuss his diary with the visiting doctor. He asked staff to check with him before printing or sharing it.']
+    ]],
+    ['June Green', [
+      ['2020-11-30', 'First disclosure', 'June described an experience that left her anxious around unexpected visitors. She asked for the details to stay private.'],
+      ['2021-03-10', 'Counselling began', 'June began meeting a counsellor. She identified having a choice about where to meet as especially important.'],
+      ['2023-07-05', 'Physical health review', 'Her GP recorded an underactive thyroid after investigating persistent tiredness. June wanted her physical health discussed alongside her anxiety.'],
+      ['2025-09-22', 'Starting a design course', 'June enrolled in a part-time course and asked for advance notice of appointments so she could plan her classes.'],
+      ['2026-12-04', 'Planning family visits', 'June chose her cousin Alex as her family contact. She would like staff to confirm the time and place of visits with her first.']
+    ]]
+  ];
+  function timeline(person, index) {
+    const record = histories[index];
+    if (!record || record[0] !== person.name) return [];
+    return record[1].map(([date, title, text]) => ({date, title, text}));
+  }
   function localDate(date) {
     const offset = date.getTimezoneOffset() * 60000;
     return new Date(date.getTime() - offset).toISOString().slice(0, 16);
@@ -50,6 +98,6 @@ const Residence = (() => {
     if (['Declined','Not given','Unknown','Cancelled'].includes(status) && !note.trim()) throw Error('Add a reason or handover note.');
     return {...entry, status, staff:staff.trim(), note:note.trim(), recorded:now};
   }
-  return {example, localDate, active, outstanding, record};
+  return {example, localDate, active, outstanding, record, timeline};
 })();
 if (typeof module !== 'undefined') module.exports = Residence;

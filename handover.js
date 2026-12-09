@@ -9,7 +9,8 @@ const profileFields = {
   kin:'Next of kin and relationship', phone:'Contact number'
 };
 let people;
-let selected = 0;
+const historyLink = /^#history-([1-5])$/.exec(location.hash);
+let selected = historyLink ? Number(historyLink[1]) - 1 : 0;
 let snapshot;
 const now = () => Residence.localDate(new Date());
 function format(value) {
@@ -45,12 +46,12 @@ function load() {
   if (!Array.isArray(people) || people.length !== 5) throw Error('Invalid demo data.');
   render();
 }
-let tab = 'Overview';
+let tab = historyLink ? 'Medical history' : 'Overview';
 let dateFilter = '';
 let printing = false;
 function choose(index) {
   selected = index;
-  tab = 'Overview';
+  if (index < 0 || tab !== 'Medical history') tab = 'Overview';
   dateFilter = '';
   byId('notice').textContent = '';
   render();
@@ -58,6 +59,13 @@ function choose(index) {
   window.scrollTo(0,0);
 }
 byId('all').onclick = () => choose(-1);
+window.addEventListener('hashchange', () => {
+  const link = /^#history-([1-5])$/.exec(location.hash);
+  if (link) {
+    tab = 'Medical history';
+    choose(Number(link[1]) - 1);
+  }
+});
 byId('more').addEventListener('click', event => {
   if (event.target.closest('button')) byId('more').open = false;
 });
@@ -110,9 +118,33 @@ function showEntry({entry,index,position}) {
   card.append(info,actions);
   return card;
 }
+function historyPanel(person) {
+  const events = Residence.timeline(person,selected);
+  if (!events.length) return;
+  const panel = element('section','','timeline');
+  panel.append(element('h2','Health and life history'),
+    element('p','Fictional timeline · Historical events describe the situation at the time.','meta'));
+  const list = element('ol','');
+  for (const event of events) {
+    const row = element('li','');
+    const date = new Date(event.date + 'T12:00:00');
+    const time = element('time',date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}));
+    time.dateTime = event.date;
+    const summary = element('div','');
+    summary.append(element('h3',event.title),element('p',event.text));
+    row.append(time,summary);
+    list.append(row);
+  }
+  panel.append(list);
+  byId('lists').append(panel);
+}
 function render() {
   const person = people[selected];
   const section = printing ? 'Overview' : tab;
+  if (!printing) {
+    const hash = tab === 'Medical history' ? '#history-' + (selected + 1) : '';
+    if (location.hash !== hash) history.replaceState(null,'',location.pathname + location.search + hash);
+  }
   byId('date').textContent = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   byId('all').setAttribute('aria-pressed',String(!person));
   byId('heading').textContent = person ? person.name : 'All residents';
@@ -160,6 +192,7 @@ function render() {
   const tasks = open.filter(row => row.entry.kind === 'Task');
   const lists = byId('lists');
   lists.replaceChildren();
+  if (section === 'Medical history' && person && !previous) historyPanel(person);
   function group(label,items) {
     const panel = element('section','');
     const title = element('h2',label);
