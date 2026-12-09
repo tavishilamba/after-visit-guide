@@ -116,6 +116,18 @@ dialog :is(input,textarea,select){display:block;width:100%;margin-top:5px}
  .primary{font-size:14px;padding:10px}
  section h2{font-size:18px}
 }
+.timeline ol{list-style:none;margin:24px 0;padding:0}
+.timeline li{display:grid;grid-template-columns:115px 1fr;break-inside:avoid}
+.timeline time{color:#425d89;font-size:14px;font-weight:600;padding-top:2px}
+.timeline li div{position:relative;border-left:2px solid #dfe7f4;padding:0 0 26px 22px}
+.timeline li div:before{content:'';position:absolute;left:-6px;top:6px;width:10px;height:10px;background:#3261b6;border-radius:50%}
+.timeline li:last-child div{border-color:transparent}
+.timeline h3{font-size:16px;margin:0 0 5px}
+.timeline li p{max-width:72ch;line-height:1.65;color:#394962}
+@media(max-width:700px){
+ .timeline li{grid-template-columns:1fr}
+ .timeline time{margin:0 0 5px 24px}
+}
 @media print{
  aside,.primary,#more,#tabs,#edit,#notice,.outcome .text{display:none!important}
  main{padding:0;margin:0}
