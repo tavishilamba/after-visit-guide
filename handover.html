@@ -5,30 +5,37 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Shift handover · After Visit</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Care dashboard · After Visit</title>
   <link rel="stylesheet" href="handover.css">
   <script defer src="residents.js"></script>
   <script defer src="handover.js"></script>
 </head>
 <body>
-<header><div class="bar"><b class="brand">After Visit</b><a href="index.html">Patient guide ↗</a></div></header>
-<main>
-  <div class="intro">
-    <small>APARTMENT 1 · STAFF DEMO</small>
-    <h1>Shift handover</h1>
-    <p>Fictional records only. Changes stay in this browser on this device. Anyone using it can see them.</p>
-    <p>Use your workplace’s approved record for real care and medication checks.</p>
+<aside>
+  <div class="brand"><span aria-hidden="true">✚</span>After Visit</div>
+  <nav id="navigation" aria-label="Care workspace"></nav>
+  <div class="utilities">
+    <a href="index.html">Patient guide ↗</a>
+    <button id="print">Print handover</button>
+    <button id="reset">Reset demo records</button>
   </div>
-  <div class="workspace">
-    <div><nav id="roster" aria-label="Resident profiles"></nav><button class="text" id="reset">Reset fictional records</button></div>
-    <div id="view">
-      <p id="notice" role="status"></p>
-      <div class="row"><h2 id="heading" tabindex="-1">All residents</h2><button class="text" id="edit" hidden>Edit profile</button></div>
-      <div id="profile"></div>
-      <div class="actions"><button class="primary" id="add">+ Add entry</button><button class="text" id="print">Print handover</button></div>
-      <div id="lists"></div>
+</aside>
+<main>
+  <header><strong>Apartment 1</strong><span id="date"></span><span class="demo">Staff demo</span></header>
+  <div class="content">
+    <p id="notice" role="status"></p>
+    <div class="titlebar">
+      <div><h1 id="heading" tabindex="-1">Dashboard</h1>
+      <p id="subtitle"></p></div>
+      <button class="text" id="edit" hidden>Edit profile</button>
+      <button class="primary" id="add">＋ Add entry</button>
     </div>
+    <div id="metrics"></div>
+    <div id="residents"><h2>Residents</h2><div id="roster"></div></div>
+    <div id="tabs"></div>
+    <div id="profile"></div>
+    <div id="lists"></div>
+    <footer>Fictional records only. Anyone using this browser can see changes. Use approved records for real care and medication checks.</footer>
   </div>
 </main>
 <dialog id="editor" aria-labelledby="editorHeading">

@@ -30,81 +30,193 @@ function load() {
   if (!Array.isArray(people) || people.length !== 5) throw Error('Invalid demo data.');
   render();
 }
-function choose(index) {
-  selected = index;
-  render();
-  byId('heading').focus();
+const pages = ['Dashboard','Residents','Medications','Calendar','Handover'];
+const symbols = [
+  'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  'M15 21v-2a6 5 0 0 0-12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M17 4q6 3 0 7 M18 15q4 1 3 6',
+  'M4 12 12 4a5.65 5.65 0 0 1 8 8l-8 8a5.65 5.65 0 0 1-8-8z M8 8l8 8',
+  'M3 5h18v16H3z M7 3v4 M17 3v4 M3 10h18 M8 15h2 M14 15h2',
+  'M8 5H4v16h16V5h-4 M8 3h8v4H8z M8 14l3 3 5-6'
+];
+function icon(index) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 24 24');
+  svg.setAttribute('aria-hidden','true');
+  const path = document.createElementNS(ns,'path');
+  path.setAttribute('d',symbols[index]);
+  svg.append(path);
+  return svg;
 }
-function showEntry({entry, index, position}) {
+let page = 'Dashboard';
+let tab = 'Overview';
+let dateFilter = '';
+let printing = false;
+function navigate(destination,index = -1) {
+  page = destination;
+  selected = index;
+  tab = 'Overview';
+  dateFilter = '';
+  byId('notice').textContent = '';
+  render();
+  byId('heading').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+pages.forEach((label,index) => {
+  const link = button(label,() => navigate(label));
+  link.prepend(icon(index));
+  byId('navigation').append(link);
+});
+function portrait(index) {
+  const face = element('span','','face face' + index);
+  face.setAttribute('aria-hidden','true');
+  return face;
+}
+function residentCard(person,index) {
+  const card = button('',() => navigate('Residents',index));
+  card.className = 'resident';
+  const pending = Residence.outstanding(person);
+  const count = pending.filter(item => item.kind === 'Task').length;
+  const detail = 'Room ' + (index + 1) + ' · Age ' + person.age;
+  const tag = count ? count + (count === 1 ? ' open task' : ' open tasks') : 'Tasks clear';
+  card.append(portrait(index),element('b',person.name),element('span',detail,'meta'),
+    element('span',tag,count ? 'tag lilac' : 'tag green'));
+  return card;
+}
+function showEntry({entry,index,position}) {
   const card = element('article','');
-  const info = element('div','');
+  const info = element('div','','info');
   const active = Residence.active(entry);
-  const caution = ['Unconfirmed','Declined','Not given','Unknown'].includes(entry.status);
-  info.append(element('span', entry.status, caution ? 'tag attention' : 'tag'));
-  if (selected === -1) info.append(button(people[index].name, () => choose(index)));
-  info.append(element('p', entry.kind + ' · ' + entry.title));
-  const dateLabel = entry.kind === 'Note' ? 'Written ' : 'Scheduled ';
-  info.append(element('div', dateLabel + format(entry.when), 'meta'));
+  const status = entry.status;
+  const tone = ['Taken','Done'].includes(status) ? 'green' :
+    ['Declined','Not given','Unknown'].includes(status) ? 'red' :
+    status === 'Unconfirmed' ? 'amber' : status === 'Open' ? 'lilac' : 'blue';
+  if (selected === -1) {
+    const link = button(people[index].name,() => navigate('Residents',index));
+    const photo = button('',link.onclick);
+    photo.setAttribute('aria-label','Open ' + people[index].name);
+    photo.append(portrait(index));
+    card.append(photo);
+    info.append(link);
+  }
+  const prefix = ['Medicine','Task','Note'].includes(entry.kind) ? '' : entry.kind + ' · ';
+  info.append(element('p',prefix + entry.title));
+  info.append(element('div',format(entry.when),'meta'));
   if (entry.note) info.append(element('p',entry.note));
-  if (entry.createdBy) info.append(element('div', 'Added by ' + entry.createdBy + ' · ' + format(entry.created), 'meta'));
+  if (entry.createdBy) info.append(element('div','Added by ' + entry.createdBy + ' · ' + format(entry.created),'meta'));
   if (entry.staff) info.append(element('div','Recorded by ' + entry.staff + ' · ' + format(entry.recorded),'meta'));
-  card.append(info);
+  const actions = element('div','','outcome');
+  actions.append(element('span',status,'tag ' + tone));
   if (active) {
     const label = entry.kind === 'Medicine' ? 'Record outcome' : 'Update status';
-    const update = button(label, () => editOutcome(index,position));
+    const update = button(label,() => editOutcome(index,position));
     update.setAttribute('aria-label',label + ' for ' + people[index].name + ' · ' + entry.title);
-    card.append(update);
+    actions.append(update);
   }
+  card.append(info,actions);
   return card;
 }
 function render() {
-  const roster = byId('roster');
-  roster.replaceChildren();
-  for (const [i, person] of [null, ...people].entries()) {
-    const index = i - 1;
-    const entries = (person ? [person] : people).flatMap(Residence.outstanding);
-    const open = entries.filter(e => e.kind === 'Task').length;
-    const meds = entries.filter(e => e.kind === 'Medicine').length;
-    const name = person ? person.name : 'All residents';
-    const initials = person ? name.split(/\s+/).slice(0,2).map(word => word[0]).join('') : '5';
-    const row = button('', () => choose(index));
-    row.className = '';
-    row.setAttribute('aria-pressed',String(selected === index));
-    const caption = element('span','');
-    caption.append(element('b',name),element('span','Open tasks: ' + open + ' · Checks to log: ' + meds));
-    row.append(element('span',initials,'initials'),caption);
-    roster.append(row);
-  }
   const person = people[selected];
-  byId('heading').textContent = person ? person.name + ' · Age ' + person.age : 'All residents';
+  const dashboard = page === 'Dashboard';
+  const section = printing ? 'Overview' : person ? tab : page;
+  const date = new Date();
+  byId('date').textContent = date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  for (const [i,link] of [...byId('navigation').children].entries()) {
+    link.setAttribute('aria-pressed',String(pages[i] === page));
+  }
+  byId('heading').textContent = person ? person.name : dashboard ? 'Shift overview' : page;
+  if (person) byId('heading').prepend(portrait(selected));
+  byId('subtitle').textContent = person ? 'Room ' + (selected + 1) + ' · Age ' + person.age : {
+    Dashboard:'Care and upcoming visits across the apartment.',
+    Residents:'Select a resident to see their care record.',
+    Medications:'Scheduled checks and recorded outcomes.',
+    Calendar:'GP, doctor, hospital and family visits.',
+    Handover:'Open tasks, notes and completed work.'
+  }[page];
   byId('edit').hidden = !person;
-  byId('profile').replaceChildren();
+  byId('residents').hidden = !!person || !['Dashboard','Residents'].includes(page);
+  byId('roster').replaceChildren(...people.map(residentCard));
+  const tabs = byId('tabs');
+  tabs.replaceChildren();
   if (person) {
-    for (const [field,label] of Object.entries(profileFields).slice(2)) {
-      const detail = element('div','');
-      detail.append(element('b',label),person[field]);
-      byId('profile').append(detail);
+    for (const label of ['Overview','Medical history','Medications','Family','Calendar','Handover']) {
+      const control = button(label,() => { tab = label; dateFilter = ''; render(); });
+      control.setAttribute('aria-pressed',String(tab === label));
+      tabs.append(control);
     }
   }
-  const rows = people.flatMap((p,index) => selected < 0 || selected === index ?
-    p.entries.map((entry,position) => ({entry,index,position})) : []);
+  const profile = byId('profile');
+  profile.replaceChildren();
+  const fields = {
+    Overview:['conditions','allergies','support','kin'],
+    'Medical history':['history','conditions','allergies','support'],
+    Medications:['medication','allergies'],
+    Family:['kin','phone']
+  };
+  if (person) {
+    const visibleFields = printing ? Object.keys(profileFields).slice(2) : fields[tab] || [];
+    for (const field of visibleFields) {
+      const detail = element('div','');
+      detail.append(element('b',profileFields[field]),person[field]);
+      profile.append(detail);
+    }
+  }
+  const rows = people.flatMap((resident,index) => selected < 0 || selected === index ?
+    resident.entries.map((entry,position) => ({entry,index,position})) : []);
   const open = rows.filter(row => Residence.active(row.entry)).sort((a,b) => a.entry.when.localeCompare(b.entry.when));
   const closed = rows.filter(row => !Residence.active(row.entry)).sort((a,b) => b.entry.recorded.localeCompare(a.entry.recorded));
-  const lists = byId('lists');
-  lists.replaceChildren();
-  function group(label,items) {
-    const section = element('section','');
-    section.append(element('h3',label + ' (' + items.length + ')'));
-    if (items.length) section.append(...items.map(showEntry));
-    else section.append(element('p','No entries in this section.'));
-    lists.append(section);
+  const visits = open.filter(row => !['Medicine','Task'].includes(row.entry.kind));
+  const checks = open.filter(row => row.entry.kind === 'Medicine');
+  const tasks = open.filter(row => row.entry.kind === 'Task');
+  const metrics = byId('metrics');
+  metrics.replaceChildren();
+  if (dashboard) {
+    const counts = [people.length,checks.length,visits.length,tasks.length];
+    ['Residents','Checks to log','Planned visits','Open tasks'].forEach((name,i) => {
+      const metric = button('',() => navigate(pages[i+1]));
+      metric.className = 'metric';
+      const symbol = element('span','',['blue','amber','green','lilac'][i]);
+      symbol.append(icon(i+1));
+      const value = element('span','');
+      value.append(element('b',counts[i]),name);
+      metric.append(symbol,value);
+      metrics.append(metric);
+    });
   }
-  group('Medication checks',open.filter(r => r.entry.kind === 'Medicine'));
-  group('Tasks for the next shift',open.filter(r => r.entry.kind === 'Task'));
-  group('Appointments and visits',open.filter(r => !['Medicine','Task'].includes(r.entry.kind)));
-  group('Handover notes',closed.filter(r => r.entry.kind === 'Note'));
-  group('Recorded medicine outcomes',closed.filter(r => r.entry.kind === 'Medicine'));
-  group('Completed and cancelled work',closed.filter(r => !['Medicine','Note'].includes(r.entry.kind)));
+  const lists = byId('lists');
+  lists.className = dashboard ? 'overview' : '';
+  lists.replaceChildren();
+  function group(label,items,destination) {
+    const panel = element('section','');
+    const title = element('h2',label);
+    if (dashboard) title.append(button('View all →',() => navigate(destination)));
+    panel.append(title);
+    if (items.length) {
+      for (const item of items) panel.append(showEntry(item));
+    } else panel.append(element('p','No entries in this section.','empty'));
+    lists.append(panel);
+  }
+  if (section === 'Calendar') {
+    const filter = element('label','Show date ');
+    const input = element('input','');
+    input.type = 'date';
+    input.value = dateFilter;
+    input.onchange = () => { dateFilter = input.value; render(); };
+    filter.append(input);
+    lists.append(filter,button('All dates',() => { dateFilter = ''; render(); }));
+  }
+  if (dashboard || section === 'Overview' || section === 'Handover') group('Open tasks',tasks,'Handover');
+  if (dashboard || ['Overview','Calendar','Family'].includes(section)) {
+    group('Appointments & visits',visits.filter(({entry}) =>
+      (printing || !dateFilter || entry.when.startsWith(dateFilter)) && (section !== 'Family' || entry.kind === 'Family')),'Calendar');
+  }
+  if (dashboard || ['Medications','Overview'].includes(section)) group('Medication checks',checks,'Medications');
+  if (dashboard || section === 'Handover' || section === 'Overview') {
+    group('Handover notes',closed.filter(row => row.entry.kind === 'Note'),'Handover');
+  }
+  if (printing || section === 'Medications') group('Recorded outcomes',closed.filter(row => row.entry.kind === 'Medicine'));
+  if (printing || section === 'Handover') group('Completed and cancelled work',closed.filter(row => !['Medicine','Note'].includes(row.entry.kind)));
 }
 function input(name, label, value = '', options = {}) {
   const wrapper = element('label',label);
@@ -171,6 +283,8 @@ byId('editor').onclose = () => {
   }
 };
 byId('print').onclick = () => window.print();
+window.onbeforeprint = () => { printing = true; render(); };
+window.onafterprint = () => { printing = false; render(); };
 byId('edit').onclick = () => {
   const index = selected;
   openEditor(index,'Edit profile','Save profile',(next,data) => {
@@ -199,7 +313,8 @@ byId('add').onclick = () => {
   const resident = input('resident','Resident','',{values:['']});
   people.forEach((person,index) => resident.add(new Option(person.name + ' · Room ' + (index+1),String(index))));
   if (selected >= 0) resident.value = String(selected);
-  const kind = input('kind','Type','Task',{values:['Task','Note','Medicine','GP','Doctor','Hospital','Family','Other visit']});
+  const defaults = {Medications:'Medicine',Calendar:'GP',Family:'Family',Handover:'Note'};
+  const kind = input('kind','Type',defaults[selected < 0 ? page : tab] || 'Task',{values:['Task','Note','Medicine','GP','Doctor','Hospital','Family','Other visit']});
   const title = input('title','Details or medicine name','',{long:true});
   const when = input('when','Date and time on this device',now(),{type:'datetime-local'});
   kind.onchange = () => {
@@ -207,6 +322,7 @@ byId('add').onclick = () => {
     when.parentElement.hidden = when.disabled;
     title.placeholder = kind.value === 'Medicine' ? 'Fictional medicine check' : '';
   };
+  kind.onchange();
   input('staff','Demo staff name');
   present();
 };
