@@ -1,5 +1,18 @@
 ﻿# After Visit Guide
 
+## Staff handover for five residents
+
+**[Open the apartment handover board](https://tavishilamba.github.io/after-visit-guide/handover.html)** to see what happened on the previous shift and what still needs attention. Select a resident to see conditions, allergies, support needs, medication list, history and next of kin.
+
+1. Select Sam, choose **Add entry**, and add a task to confirm transport. Use a fictional staff name.
+2. Reopen the board in the same browser. Select **Update status** to record the outcome. Completed work appears with the staff name and time.
+3. Add a GP appointment, hospital or family visit with a date and time. Use **Note** for a handover message.
+4. A scheduled medicine starts as **Unconfirmed**. Record a fictional outcome to see it in the history. Exceptions create an open follow-up task.
+
+Use fictional information only. This public demonstration stores changes on one browser profile. Anyone with that browser can read or change them. Clearing site data removes the local copy. There is no staff authentication, shared database, guaranteed audit trail or clinical medication administration system. The two demos have independent data.
+
+## Patient appointment guide
+
 Sam comes home from a GP appointment with a cholesterol result and a new prescription. What does the number mean? What could Sam change at breakfast tomorrow? This interactive example turns those questions into a short note to take to the next appointment.
 
 **[Open the live demo](https://tavishilamba.github.io/after-visit-guide/)** and choose **Walk through Sam’s visit**. The example runs in your browser without an account or installation.
@@ -33,7 +46,8 @@ Visit http://127.0.0.1:8742. Developers can run the checks with Node:
 
 ```sh
 node --check app.js
-node --test tests/guide.test.js
+node --check handover.js
+node --test tests/guide.test.js tests/residents.test.js
 ```
 
 [Engineering decisions, risks and verification](ENGINEERING.md) · [Continuous integration](https://github.com/tavishilamba/after-visit-guide/actions)

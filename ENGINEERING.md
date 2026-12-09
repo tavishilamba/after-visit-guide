@@ -64,3 +64,15 @@ Browser walkthrough: edited 6.2 to 6.8 and Atorvastatin to Lipitor, opened the m
 Issue #1 and PR #2 now include a four-step, keyboard-operable walkthrough. It reuses the same result, medicine, breakfast and GP response functions as chat. An explicit save action adds the breakfast change to the appointment notes. Hosting uses GitHub Pages from main with static assets, no service keys, and no server-side processing of questions. Hosting the fictional example is separate from clinical release. Disable Pages or revert a reviewed change to withdraw the demo.
 
 AV-20261209-02: Windows local verification passed all 17 engine tests and the app syntax check. BrowserOS completed all four walkthrough steps and confirmed the final notes contained the 6.2 mmol/L result, atorvastatin, semi-skimmed milk swap and three GP questions. A first local render exposed punctuation encoding damage introduced during editing; corrected and verified the rendered walkthrough. Independent clinical and usability evaluation remains the next acceptance task.
+
+## Apartment handover · issue #3
+
+ADR-002 (accepted for demonstration). A separate page uses a browser-local snapshot for five synthetic residents. A Web Lock and a snapshot comparison reject stale form submissions. On HTTPS or localhost, test on the same browser profile across reloads. Each scheduled check is a single event independent of the medicine list. Time is local to the device. Staff names are self-reported. The public demo provides no identity verification, cross-device sync, tamper protection, secure record retention or real medication workflow. Anyone with browser access can alter the records. Reset clears the demo by replacing the snapshot with fresh fictional data. The patient guide retains its separate tab-only state.
+
+|Requirement|Acceptance and implementation|Evidence|
+|---|---|---|
+|RES-01|Select five profiles with history, medicines, allergies, family contact and support needs in handover.js|Seed tests and browser navigation|
+|RES-02|Separate unconfirmed medicine checks from outcomes. Require staff and exception notes. Surface follow-up tasks.|residents.js validation tests and browser exception check|
+|RES-03|Add tasks, notes and GP, hospital, doctor and family appointments. Retain completed tasks for the next shift.|Browser task round trip and chronology tests. Individual visit types share one form.|
+
+AV-20261209-03. Windows, Node 24, local BrowserOS. Both test files passed (21/21). A second tab saw Taylor’s pickup task for Sam, and Alex completed it with both timestamps visible. An unknown atorvastatin outcome created a separate review task. The first automation attempt called an unsupported select method, then succeeded using selectOption. Print output, clinical use, sustained storage capacity and independent accessibility assessment remain unverified. Next review the workflow with care staff using synthetic data, especially correction of mistaken entries and shift ownership.
