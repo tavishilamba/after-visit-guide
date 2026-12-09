@@ -88,3 +88,7 @@ Windows, Node 24 and BrowserOS. All 21 checks passed. At 375 and 1351 CSS pixels
 AV-20261209-05. The handover opens on Sam and preserves the stored profiles. Five resident links remain in the left sidebar at all widths. All residents opens the shared view. The optional actions menu contains print and reset. The earlier tile layout was retired.
 
 BrowserOS rendered five sidebar profiles with no horizontal document overflow at 360, 795 and 1351 CSS pixels. Verified switching to Amina, finding Leila under Family, then opening shared completed work via All residents and Handover. Node syntax checks and 21 automated tests passed locally.
+
+## Younger adult profiles #9
+
+AV-20261209-06. Five synthetic portraits accompany new fictional histories and individual support preferences. Current records use v2 storage. When v1 data exists, the options menu can open it separately with its original portraits. No old medication records are transferred to the new examples. Windows Node tests passed 22/22. BrowserOS verified five distinct portrait positions and independent ages in both views on localhost.
