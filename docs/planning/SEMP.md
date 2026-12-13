@@ -39,6 +39,6 @@ Defined in [GOVERNANCE.md](../../GOVERNANCE.md). Routine engineering execution i
 |---|---|---|
 | JS syntax check coverage | 4/4 JS files in hardened CI (was 2/4) | 4/4 (100%) |
 | Requirements traced in `rtm.json` | 100% of registered IDs | 100% |
-| Automated logic test pass rate | 27/27 existing tests (+ governance suite) | 100% pass, 0 skipped |
-| Frontend DOM/storage test coverage | 0 automated tests (`app.js`, `handover.js`) | Automated DOM & fault-injection suite in P4 |
+| Automated logic & DOM test pass rate | 40/40 automated tests (`tests/*.test.js`) | 100% pass, 0 skipped |
+| Frontend DOM/storage test coverage | Node `vm` DOM + Web Lock/storage fault suite (`tests/app.test.js`, `tests/handover.test.js`) | Automated DOM & real-browser E2E suite in P4 |
 | Runtime third-party dependencies | 0 | 0 |

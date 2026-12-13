@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
+- Automated zero-dependency Node `vm` DOM, `localStorage`, Web Lock concurrency, and fault-injection test suites (`tests/helpers/dom_env.js`, `tests/app.test.js`, `tests/handover.test.js`) under Issue `#25`.
 - P0 Engineering Foundation under Issue `#23`: `GOVERNANCE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `ROADMAP.md`, `CHANGELOG.md`, structured `docs/` (SEMP, Vision, Requirements Registry, Architecture, ADRs `ADR-001`–`ADR-005`, STRIDE Threat Model, Risk Register, Operations Runbook, Standards Alignment, Evidence Ledger), machine-readable traceability (`specifications/traceability/rtm.json`), `scripts/validate_governance.mjs`, `tests/governance.test.js`, and `.github/` issue/PR templates.
 - Hardened `.github/workflows/verify.yml` to syntax-check `guide.js` and `residents.js` in addition to `app.js` and `handover.js`, and execute governance/traceability validation in CI.
 - Upgraded `AGENTS.md` with full operating boundaries, security rules, and handoff requirements.
