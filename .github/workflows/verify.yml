@@ -9,4 +9,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: node --version && node --check app.js && node --check handover.js && node --test tests/*.test.js
+      - run: |
+          node --version
+          node --check app.js
+          node --check guide.js
+          node --check handover.js
+          node --check residents.js
+          node scripts/validate_governance.mjs
+          node --test tests/*.test.js

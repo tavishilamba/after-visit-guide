@@ -1,5 +1,7 @@
 # Engineering checkpoint · 0.1.0 prototype candidate
 
+> **Governance Update (`#23`):** Active engineering artifacts now live under the structured repository layout: [GOVERNANCE.md](GOVERNANCE.md), [ROADMAP.md](ROADMAP.md), [SEMP](docs/planning/SEMP.md), [Requirements Registry](docs/requirements/REQUIREMENTS.md), [Traceability Matrix](specifications/traceability/rtm.json), [Architecture](docs/architecture/ARCHITECTURE.md), [ADRs](docs/decisions/README.md), [Risk Register](docs/risks/RISK_REGISTER.md), [Threat Model](docs/security/THREAT_MODEL.md), and [Evidence Ledger](docs/evaluation/EVIDENCE_LEDGER.md). The historical prototype checkpoint below is preserved verbatim.
+
 ## Assessment and management plan
 
 The initial clone had zero refs, commits, releases based on tags, or source files. GitHub issue search returned no prior issues or pull requests. No existing implementation, licence, CI or validation evidence was available. Issue #1 tracks the first journey. The owner retains release and licensing authority. Engineering owns requirements, implementation, regression evidence and fixes. A clinical reviewer must independently assess wording and failure modes before patient evaluation.
