@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+- Editable physical descriptions in individual resident views (#31).
+
 - Editable staff app name, resident creation, archive and restore, and separate daily stock examples (#28, #29).
 
 ### Added

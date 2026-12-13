@@ -2,7 +2,7 @@
 
 ## Staff handover
 
-Choose **Manage residents** in the sidebar to add a fictional adult, edit their profile and stock names, or rename the staff app in this browser. Archive removes a profile from active views and keeps its records for Restore. Reset replaces all profiles, including archived ones. New residents start with initials and an empty schedule. Stock names never create doses or scheduled checks.
+Choose **Manage residents** in the sidebar to add a fictional adult, edit their profile and stock names, or rename the staff app in this browser. Archive removes a profile from active views and keeps its records for Restore. Reset replaces all profiles, including archived ones. Open **Overview** or **Medical history** to see fictional height, weight, features and scars. Use **Edit profile** to update them. New residents start with initials and an empty schedule. Stock names never create doses or scheduled checks.
 
 The wall shows each resident’s morning and evening medication records for the selected date. **Taken** reflects a recorded outcome. **Due for check** means an evening check still has no recorded outcome. Select an earlier date to review past rounds or **Today** to return to the current day.
 

@@ -91,7 +91,7 @@
     {
       "id": "FUNC-005",
       "category": "Functional",
-      "issue": "#3, #5, #7, #9, #25, #29",
+      "issue": "#3, #5, #7, #9, #25, #29, #31",
       "adrs": ["docs/decisions/ADR-002.md", "docs/decisions/ADR-004.md"],
       "implementation": ["residents.js", "handover.js", "handover.html"],
       "tests": ["tests/residents.test.js", "tests/handover.test.js"],

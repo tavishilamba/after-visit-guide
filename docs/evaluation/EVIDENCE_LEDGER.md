@@ -79,3 +79,7 @@ Historical evidence is preserved verbatim from `ENGINEERING.md` and never replac
 - Ran node --check for app.js, guide.js, handover.js and residents.js, node scripts/validate_governance.mjs, node scripts/audit_quality.mjs and node --test tests/*.test.js. All checks passed, 43 tests passed and payload measured 82,863 bytes.
 - BrowserOS confirmed five stock disclosures, Enter toggling, profile stock details, new resident and staff name persistence after reload, archive from six to five and restore to six. Wall width matched the 360px client width.
 - Independent clinical, screen reader and staff testing remain open. Existing saved schedules are preserved.
+
+#### Physical profiles follow-up (#31, FUNC-005)
+
+Local implementation 106262d. BrowserOS displayed Sam’s measurements and distinguishing marks without horizontal overflow and exposed four labelled edit fields. Node DOM checks covered all five profiles, the shared wall, decimal weight edits and clearing marks across reload. Repeated the AV-20261213-07 commands with 44 tests passing. Measurements and marks are fictional. Independent staff review remains open.
