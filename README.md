@@ -2,9 +2,9 @@
 
 ## Staff handover for five residents
 
-**[Open the resident profiles](https://tavishilamba.github.io/after-visit-guide/handover.html)** to see Sam’s profile. Choose any of the five people in the left sidebar to see their medical history, medicines, family contacts, calendar and handover. The portraits and names are fictional.
+**[Open the resident wall](https://tavishilamba.github.io/after-visit-guide/handover.html)** and choose one of the five portraits. Each profile has a personal introduction, an overview of current priorities, a dated history and shift records. The portraits and names are fictional.
 
-Select **All residents** for the shared view. Use **Medications** for outstanding checks and recorded outcomes, **Calendar** to filter visits by date, and **Handover** to review outstanding tasks, notes and completed work. The **•••** menu offers printing and a demo reset.
+Choose **Resident wall** to return to everyone. **Medications** separates checks by scheduled time. New demo data includes a morning and evening check for each resident. Existing saved records keep their original entries. **Symptom support** links to NHS and CQC guidance about panic, sleep, urgent symptoms and checking a person's authorised as-needed prescription. The demo offers no prescribing function.
 
 1. Select Sam, choose **Add entry**, and add a task to confirm transport. Use a fictional staff name.
 2. Reopen the board in the same browser. Select **Update status** to record the outcome. Completed work appears with the staff name and time.

@@ -96,3 +96,8 @@ AV-20261209-06. Five synthetic portraits accompany new fictional histories and i
 AV-20261209-07 (#11). Earlier verification checked CSS positions and file availability but missed a blocked browser image response (status 0, zero bytes). Explicit same-origin image policy restored local BrowserOS decoding of the 768 by 512 sheet with five distinct sidebar positions and a 102px profile image. All 23 Node tests passed including the policy regression check.
 
 AV-20261209-08 (#13). Five explicitly fictional timelines contain 31 dated events. Read-only examples are matched to the default name and roster position in v2. Renaming a profile hides its example history. Existing editable text is independent. The detailed timeline is excluded from shared views and routine printing. Node tests passed 24/24. Local BrowserOS verified the Ruth deep link and switching to Sam while retaining the history tab. Timeline dates and circumstances are invented for demonstration.
+
+## Resident wall and shift support · issue #15
+
+The default wall shows interests and fictional portraits. The profile contains the detailed context; the saved v2 schema remains compatible. New sample schedules have separate morning and evening events. Existing records are never silently supplemented with new medicine checks. Symptom support links to the NHS panic disorder, insomnia and shortness of breath pages and the CQC guidance on when-required medicines. It never selects a rescue drug. Independent clinical review remains open.
+AV-20261213-01: 25 Node tests passed. BrowserOS verified the white rail, five decoded wall photos, the route from Leo to both schedule headings, and the symptom support and emergency text.
