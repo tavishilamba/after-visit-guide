@@ -174,19 +174,19 @@
       "issue": "#1, #23",
       "adrs": ["docs/decisions/ADR-001.md"],
       "implementation": ["index.html", "handover.html", "app.js", "handover.js"],
-      "tests": ["tests/governance.test.js"],
-      "evidence": ["AV-20261213-04"],
-      "status": "Implemented"
+      "tests": ["tests/governance.test.js", "tests/quality_and_perf.test.js"],
+      "evidence": ["AV-20261213-04", "AV-20261213-06"],
+      "status": "Verified"
     },
     {
       "id": "SEC-004",
       "category": "Security",
       "issue": "#1, #23",
       "adrs": ["docs/decisions/ADR-005.md"],
-      "implementation": [".github/workflows/verify.yml", "SECURITY.md"],
-      "tests": ["tests/governance.test.js"],
-      "evidence": ["AV-20261213-04"],
-      "status": "Implemented"
+      "implementation": [".github/workflows/verify.yml", "SECURITY.md", "scripts/audit_quality.mjs"],
+      "tests": ["tests/governance.test.js", "tests/quality_and_perf.test.js"],
+      "evidence": ["AV-20261213-04", "AV-20261213-06"],
+      "status": "Verified"
     },
     {
       "id": "PRIV-001",
@@ -214,8 +214,8 @@
       "issue": "#1, #5, #7",
       "adrs": ["docs/decisions/ADR-003.md"],
       "implementation": ["index.html", "style.css", "handover.html", "handover.css"],
-      "tests": [],
-      "evidence": ["AV-20261209-04", "AV-20261209-05"],
+      "tests": ["tests/quality_and_perf.test.js"],
+      "evidence": ["AV-20261209-04", "AV-20261209-05", "AV-20261213-06"],
       "status": "Partially Verified"
     },
     {
@@ -233,10 +233,10 @@
       "category": "Performance",
       "issue": "#1",
       "adrs": ["docs/decisions/ADR-001.md", "docs/decisions/ADR-003.md"],
-      "implementation": ["guide.js", "app.js", "style.css", "index.html"],
-      "tests": [],
-      "evidence": ["AV-20261209-01"],
-      "status": "Partially Verified"
+      "implementation": ["guide.js", "app.js", "style.css", "index.html", "handover.html", "handover.css", "residents.js", "handover.js", "scripts/audit_quality.mjs"],
+      "tests": ["tests/quality_and_perf.test.js"],
+      "evidence": ["AV-20261209-01", "AV-20261213-06"],
+      "status": "Verified"
     },
     {
       "id": "REL-001",
@@ -270,9 +270,10 @@
         "tests/portraits.test.js",
         "tests/governance.test.js",
         "tests/app.test.js",
-        "tests/handover.test.js"
+        "tests/handover.test.js",
+        "tests/quality_and_perf.test.js"
       ],
-      "evidence": ["AV-20261213-04", "AV-20261213-05"],
+      "evidence": ["AV-20261213-04", "AV-20261213-05", "AV-20261213-06"],
       "status": "Verified"
     },
     {

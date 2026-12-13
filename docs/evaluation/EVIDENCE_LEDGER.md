@@ -54,3 +54,21 @@ Historical evidence is preserved verbatim from `ENGINEERING.md` and never replac
 - **Expected Results:** All 40 automated tests (domain, portrait CSP, governance/RTM, patient guide DOM, handover DOM + storage/Web Lock fault injection) pass with 0 failures and 0 skipped tests.
 - **Actual Results:** **PASS** — `40/40` passed (`0` failed, `0` skipped); `validate_governance.mjs` and all 4 syntax checks passed.
 - **Known Limitations:** `tests/app.test.js` and `tests/handover.test.js` execute against a simulated Node `vm` DOM/storage harness rather than a live browser layout engine; real-browser E2E, assistive-technology testing, physical printing, and independent clinical/usability review (`#1`) remain open.
+
+### AV-20261213-06 — P4 Quality, Payload Budget, SAST & Live BrowserOS Verification (`#1`)
+
+- **Date:** 2026-12-13
+- **Environment:** Windows, Node `v24.14.0`, BrowserOS neo against deployed GitHub Pages (`https://tavishilamba.github.io/after-visit-guide/` and `handover.html`)
+- **Requirement / Work IDs:** `PERF-001`, `UX-001`, `SEC-003`, `SEC-004`, `OPS-001` · Refs `#1`
+- **Base Commit:** `62f796e` (`main`) → branch `feat/p4-quality-perf-checks`
+- **Commands Executed:**
+  - `node --check app.js`
+  - `node --check guide.js`
+  - `node --check handover.js`
+  - `node --check residents.js`
+  - `node scripts/validate_governance.mjs`
+  - `node scripts/audit_quality.mjs`
+  - `node --test tests/*.test.js`
+- **Expected Results:** Runtime code payload `< 102,400` bytes, zero SAST/secret/pinning/link/accessibility errors, `41/41` tests passing, and live GitHub Pages patient guide + resident wall interactive with zero horizontal overflow.
+- **Actual Results:** **PASS** — `audit_quality.mjs` measured `76,585 / 102,400` bytes (`index.html` `3751`, `style.css` `4453`, `guide.js` `6876`, `app.js` `4908`, `handover.html` `2644`, `handover.css` `9549`, `residents.js` `21336`, `handover.js` `23068`); `node --test tests/*.test.js` passed `41/41` (`0` failed, `0` skipped); BrowserOS neo verified `index.html` (`value: 6.2`, `med: Atorvastatin`, walkthrough step `1 OF 4`, `overflow: false`) and `handover.html` (`heading: Resident wall`, `wallCards: 5`, `overflow: false`).
+- **Known Limitations:** Independent clinical accuracy review, real user/staff usability evaluation (`#1`), screen-reader AT testing, and physical print verification remain open.

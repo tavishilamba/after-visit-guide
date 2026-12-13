@@ -39,6 +39,7 @@ Defined in [GOVERNANCE.md](../../GOVERNANCE.md). Routine engineering execution i
 |---|---|---|
 | JS syntax check coverage | 4/4 JS files in hardened CI (was 2/4) | 4/4 (100%) |
 | Requirements traced in `rtm.json` | 100% of registered IDs | 100% |
-| Automated logic & DOM test pass rate | 40/40 automated tests (`tests/*.test.js`) | 100% pass, 0 skipped |
+| Automated logic & DOM test pass rate | 41/41 automated tests (`tests/*.test.js`) | 100% pass, 0 skipped |
+| Runtime code payload budget (`PERF-001`) | 76,585 / 102,400 bytes (`74.8%` of budget) | `< 100 KiB` |
 | Frontend DOM/storage test coverage | Node `vm` DOM + Web Lock/storage fault suite (`tests/app.test.js`, `tests/handover.test.js`) | Automated DOM & real-browser E2E suite in P4 |
 | Runtime third-party dependencies | 0 | 0 |
