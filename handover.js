@@ -10,7 +10,7 @@ const profileFields = {
 };
 let people;
 const historyLink = /^#history-([1-5])$/.exec(location.hash);
-let selected = historyLink ? Number(historyLink[1]) - 1 : 0;
+let selected = historyLink ? Number(historyLink[1]) - 1 : -1;
 let snapshot;
 const now = () => Residence.localDate(new Date());
 function format(value) {
@@ -46,12 +46,13 @@ function load() {
   if (!Array.isArray(people) || people.length !== 5) throw Error('Invalid demo data.');
   render();
 }
-let tab = historyLink ? 'Medical history' : 'Overview';
+let tab = historyLink ? 'Medical history' : 'Wall';
 let dateFilter = '';
 let printing = false;
 function choose(index) {
   selected = index;
-  if (index < 0 || tab !== 'Medical history') tab = 'Overview';
+  if (index < 0) tab = 'Wall';
+  else if (tab !== 'Medical history') tab = 'Overview';
   dateFilter = '';
   byId('notice').textContent = '';
   render();
@@ -138,6 +139,30 @@ function historyPanel(person) {
   panel.append(list);
   byId('lists').append(panel);
 }
+function symptomSupport(person) {
+  const panel = byId('lists');
+  function topic(title, body, label, url) {
+    const section = element('section','');
+    const source = element('a',label);
+    source.href = url;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    section.append(element('h2',title),element('p',body),source);
+    panel.append(section);
+  }
+  topic('When to get urgent help',
+    'Call 999 for severe difficulty breathing, a tight or heavy chest, or sudden confusion. New or unusual symptoms may have a physical cause. If urgent advice is needed and it is not an emergency, call NHS 111.',
+    'NHS · Shortness of breath','https://www.nhs.uk/symptoms/shortness-of-breath/');
+  topic('If ' + person.name + ' feels panicky',
+    'Ask what the person is experiencing and whether this feels familiar. Offer to stay nearby and ask whether calm, slow breathing together would help. Follow their agreed support plan.',
+    'NHS · Panic disorder','https://www.nhs.uk/mental-health/conditions/panic-disorder/');
+  topic('If sleep is difficult',
+    'Ask what kept the person awake, what has helped before and how they feel during the day. Offer a quiet, comfortable space. Arrange a GP review if the problem persists or affects daily life. Check with the GP or pharmacist before using a sleep aid.',
+    'NHS · Insomnia','https://www.nhs.uk/conditions/insomnia/');
+  topic('Is an as-needed medicine authorised?',
+    'This demo has no verified as-needed (PRN) prescription for ' + person.name + '. A symptom or routine medication entry alone cannot authorise a dose. In real care, trained staff must check the person’s current prescription, MAR and individual PRN plan for the indication, dose, route, interval, daily limit and last dose. If instructions are missing or unclear, seek advice from the prescriber or pharmacist before giving anything. Record what happened, any authorised medicine given and the response.',
+    'CQC · When required medicines in adult social care','https://www.cqc.org.uk/guidance-regulation/adult-social-care/medicines-information-adult-social-care-services/when-required-medicines-adult-social-care');
+}
 function render() {
   const person = people[selected];
   const section = printing ? 'Overview' : tab;
@@ -147,16 +172,26 @@ function render() {
   }
   byId('date').textContent = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   byId('all').setAttribute('aria-pressed',String(!person));
-  byId('heading').textContent = person ? person.name : 'All residents';
+  byId('heading').textContent = person ? person.name : tab === 'Wall' ? 'Resident wall' : 'All residents';
   byId('identity').querySelector('.face')?.remove();
   if (person) byId('identity').prepend(portrait(selected));
-  byId('subtitle').textContent = person ? 'Age ' + person.age : 'Shift handover';
+  byId('subtitle').textContent = person ? 'Age ' + person.age : tab === 'Wall' ? 'Select a portrait to open a profile.' : 'Shift handover';
   byId('edit').hidden = !person;
   byId('roster').replaceChildren(...people.map(residentCard));
   const tabs = byId('tabs');
   tabs.replaceChildren();
-  const labels = person ? ['Overview','Medical history','Medications','Family','Calendar','Handover']
-                        : ['Overview','Medications','Calendar','Handover'];
+  const wall = byId('wall');
+  wall.hidden = section !== 'Wall';
+  wall.replaceChildren();
+  if (!wall.hidden) people.forEach((resident,index) => {
+    const tile = button('',() => choose(index));
+    const intro = previous ? '' : Residence.story(resident,index)[0];
+    tile.append(portrait(index),element('strong',resident.name),element('span','Age ' + resident.age,'meta'));
+    if (intro) tile.append(element('p',intro));
+    wall.append(tile);
+  });
+  const labels = person ? ['Overview','Medical history','Medications','Symptom support','Family','Calendar','Handover']
+                        : ['Wall','Overview','Medications','Calendar','Handover'];
   for (const label of labels) {
     const control = button(label,() => {
       tab = label;
@@ -176,6 +211,14 @@ function render() {
     Family:['kin','phone']
   };
   if (person) {
+    if (!previous && ['Medical history','Overview'].includes(section)) {
+      const context = Residence.story(person,selected)[1];
+      if (context) {
+        const detail = element('div','','contextSummary');
+        detail.append(element('b','Background and current priorities'),context);
+        profile.append(detail);
+      }
+    }
     const visibleFields = printing ? Object.keys(profileFields).slice(2) : fields[tab] || [];
     for (const field of visibleFields) {
       const detail = element('div','');
@@ -217,7 +260,16 @@ function render() {
     group('Appointments & visits',visits.filter(({entry}) =>
       (printing || !dateFilter || entry.when.startsWith(dateFilter)) && (section !== 'Family' || entry.kind === 'Family')));
   }
-  if (['Medications','Overview'].includes(section)) group('Medication checks',checks);
+  if (section === 'Medications') {
+    lists.append(element('p','Fictional scheduled checks only. Times shown are sample record times on this device. Use the authorised medicines administration record (MAR) for actual administration.','meta'));
+    for (const period of ['Morning','Afternoon','Evening','Night']) {
+      const items = checks.filter(row => Residence.round(row.entry.when) === period);
+      if (items.length || ['Morning','Evening'].includes(period)) group(period + ' checks',items);
+    }
+    if (person) lists.append(button('Panic or sleep concerns →',() => { tab = 'Symptom support'; render(); byId('heading').focus(); }));
+  }
+  if (section === 'Overview') group('Medication checks',checks);
+  if (section === 'Symptom support' && person) symptomSupport(person);
   if (section === 'Handover' || section === 'Overview') {
     group('Handover notes',closed.filter(row => row.entry.kind === 'Note'));
   }

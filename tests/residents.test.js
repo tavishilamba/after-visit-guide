@@ -3,6 +3,17 @@ const assert = require('node:assert/strict');
 const home = require('../residents');
 const people = home.example(new Date(2026,11,31,12));
 const medicine = people[0].entries[1];
+test('each resident has a biography and independent morning and evening checks', () => {
+  for (const [index,p] of people.entries()) {
+    assert.equal(home.story(p,index).length,2);
+    assert.deepEqual(home.story({...p,name:'Other person'},index),[]);
+    const checks = home.outstanding(p).filter(e => e.kind === 'Medicine');
+    assert.deepEqual(checks.map(e => home.round(e.when)),['Morning','Evening']);
+    assert.ok(checks.every(e => p.medication.includes(e.title) && e.status === 'Unconfirmed'));
+  }
+  assert.equal(home.round('2026-12-13T13:00'),'Afternoon');
+  assert.equal(home.round('2026-12-13T23:00'),'Night');
+});
 test('all fictional histories have valid ordered dates and stay with their resident', () => {
   people.forEach((person,index) => {
     const items = home.timeline(person,index);
