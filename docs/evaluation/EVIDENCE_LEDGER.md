@@ -37,3 +37,20 @@ Historical evidence is preserved verbatim from `ENGINEERING.md` and never replac
 - **Expected Results:** Zero syntax errors across all 4 JS files, valid machine-readable RTM and security/CSP checks, and 100% Node test pass rate.
 - **Actual Results:** **PASS** — `node --check` exited 0 on all 4 JS files; `node scripts/validate_governance.mjs` printed `Governance, traceability, and static security checks passed.`; `node --test tests/*.test.js` passed `28/28` (`0` failed, `0` skipped, duration `243.2ms`).
 - **Known Limitations:** DOM/Web Lock behaviour in `app.js` and `handover.js` remains unverified by automated tests (`TD-001`); independent clinical & usability review (`#1`) remains open.
+
+### AV-20261213-05 — DOM, Storage & Fault-Injection Suite (`#25`)
+
+- **Date:** 2026-12-13
+- **Environment:** Windows, Node `v24.14.0`, `node:vm` DOM/storage/Web Lock shim (`tests/helpers/dom_env.js`)
+- **Requirement / Work IDs:** `FUNC-001`, `FUNC-003`–`008`, `SEC-002`, `UX-002`, `REL-001`, `REL-002`, `OPS-001` · Issue `#25`
+- **Base Commit:** `8489750` (`chore/engineering-foundation`) → branch `test/dom-storage-fault-suite`
+- **Commands Executed:**
+  - `node --check app.js`
+  - `node --check guide.js`
+  - `node --check handover.js`
+  - `node --check residents.js`
+  - `node scripts/validate_governance.mjs`
+  - `node --test tests/*.test.js`
+- **Expected Results:** All 40 automated tests (domain, portrait CSP, governance/RTM, patient guide DOM, handover DOM + storage/Web Lock fault injection) pass with 0 failures and 0 skipped tests.
+- **Actual Results:** **PASS** — `40/40` passed (`0` failed, `0` skipped); `validate_governance.mjs` and all 4 syntax checks passed.
+- **Known Limitations:** `tests/app.test.js` and `tests/handover.test.js` execute against a simulated Node `vm` DOM/storage harness rather than a live browser layout engine; real-browser E2E, assistive-technology testing, physical printing, and independent clinical/usability review (`#1`) remain open.
