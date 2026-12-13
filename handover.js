@@ -201,11 +201,12 @@ function render() {
   }
   byId('date').textContent = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   byId('all').setAttribute('aria-pressed',String(!person));
-  byId('heading').textContent = person ? person.name : tab === 'Wall' ? 'Resident wall' : 'All residents';
+  byId('heading').textContent = person ? person.name : tab === 'Wall' ? 'Resident wall' : tab + ' · All residents';
   byId('identity').querySelector('.face')?.remove();
   if (person) byId('identity').prepend(portrait(selected));
-  byId('subtitle').textContent = person ? 'Age ' + person.age : tab === 'Wall' ? 'Select a portrait to open a profile.' : 'Shift handover';
+  byId('subtitle').textContent = person ? 'Age ' + person.age : tab === 'Wall' ? 'Check morning and evening medicines below. Open a profile to read a resident’s history, see appointments or record care.' : 'Shift handover';
   byId('edit').hidden = !person;
+  byId('add').hidden = section === 'Wall';
   byId('roster').replaceChildren(...people.map(residentCard));
   const tabs = byId('tabs');
   tabs.replaceChildren();
@@ -217,9 +218,9 @@ function render() {
   wall.replaceChildren();
   if (!wall.hidden) people.forEach((resident,index) => {
     const tile = button('',() => choose(index));
-    const intro = previous ? '' : Residence.story(resident,index)[0];
+    tile.setAttribute('aria-label','Open profile for ' + resident.name);
     tile.append(portrait(index),element('strong',resident.name),element('span','Age ' + resident.age,'meta'));
-    if (intro) tile.append(element('p',intro));
+    tile.append(element('span','Open profile →','profileLink'));
     const card = element('div','','wallCard');
     const rounds = Residence.wallRounds(resident,day);
     card.append(tile,roundSummary('Morning',rounds.Morning),roundSummary('Evening',rounds.Evening));
@@ -228,7 +229,7 @@ function render() {
   const labels = person ? ['Overview','Medical history','Medications','Symptom support','Family','Calendar','Handover']
                         : ['Wall','Overview','Medications','Calendar','Handover'];
   for (const label of labels) {
-    const control = button(label,() => {
+    const control = button(!person && label === 'Overview' ? 'Shift overview' : label,() => {
       tab = label;
       dateFilter = '';
       render();

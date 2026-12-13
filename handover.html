@@ -6,9 +6,9 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Resident profiles · After Visit</title>
-  <link rel="stylesheet" href="handover.css?v=19">
-  <script defer src="residents.js?v=19"></script>
-  <script defer src="handover.js?v=19"></script>
+  <link rel="stylesheet" href="handover.css?v=20">
+  <script defer src="residents.js?v=20"></script>
+  <script defer src="handover.js?v=20"></script>
 </head>
 <body>
 <aside>
@@ -35,13 +35,14 @@
       <button class="text" id="edit" hidden>Edit profile</button>
       <button class="primary" id="add">＋ Add entry</button>
     </div>
+    <nav id="tabs" aria-label="Care views"></nav>
     <div id="wallControls" hidden>
-      <label for="wallDate">Medication rounds for</label>
+      <h2>Medication rounds</h2>
+      <label for="wallDate">Date</label>
       <input type="date" id="wallDate">
       <button class="text" id="today">Today</button>
     </div>
     <div id="wall" hidden></div>
-    <div id="tabs"></div>
     <section id="lifeStory" hidden></section>
     <div id="profile"></div>
     <div id="lists"></div>

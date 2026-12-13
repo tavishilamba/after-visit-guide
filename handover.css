@@ -128,21 +128,28 @@ dialog :is(input,textarea,select){display:block;width:100%;margin-top:5px}
  .timeline li{grid-template-columns:1fr}
  .timeline time{margin:0 0 5px 24px}
 }
-#wall:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:24px 16px;margin:10px 0 32px;align-items:start}
-#wall button{color:#1d3049;text-align:left;min-width:0}
-#wall .face{width:100%;height:auto;aspect-ratio:1;border-radius:8px;box-shadow:0 1px 6px #192f4c1a;margin-bottom:10px}
-#wall strong,#wall .meta{display:block}
-#wall strong{font-size:18px}
-#wall p{margin-top:6px;font-weight:400;font-size:14px;color:#455873}
-#wall button:hover strong{text-decoration:underline}
-#wallControls:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
-#wallControls label{font-weight:600}
-.wallCard{min-width:0;overflow-wrap:anywhere}
-.wallCard>button{width:100%}
-.roundSummary{border-top:1px solid var(--border);margin-top:12px;padding-top:9px}
-.roundSummary h3{font-size:14px;margin:0}
-.roundRecord{display:grid;justify-items:start;gap:3px;margin-top:7px;font-size:14px}
-.roundRecord .tag{font-size:11px;white-space:normal}
+#identity:not(:has(.face)){display:block}
+#subtitle{max-width:66ch}
+#wallControls:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:24px 0 16px}
+#wallControls h2{margin-right:auto;font-size:20px;letter-spacing:-.4px}
+#wallControls label{font-size:14px;color:var(--muted)}
+#wallControls input{padding:6px}
+#wall:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,274px),1fr));gap:16px}
+.wallCard{min-width:0;overflow-wrap:anywhere;border:1px solid var(--border);border-radius:14px;padding:16px;background:white}
+.wallCard>button{width:100%;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;text-align:left}
+#wall .face{width:70px;height:70px;grid-row:1/4;border-radius:9px}
+#wall strong{font-size:18px;line-height:1.2}
+.profileLink{color:var(--blue);font-size:14px}
+.wallCard>button:hover .profileLink{text-decoration:underline}
+.roundSummary{border-top:1px solid var(--border);margin-top:14px;padding-top:10px}
+.roundSummary h3{font-size:14px;margin:0 0 4px}
+.roundRecord{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:2px 8px;margin:7px 0;font-size:14px}
+.roundRecord small{grid-column:1/-1;color:var(--muted)}
+.roundRecord .tag{grid-column:2;grid-row:1;font-size:11px;white-space:normal}
+@media(max-width:550px){
+ #wallControls h2{flex-basis:100%}
+ .roundRecord{display:flex;align-items:start;flex-direction:column}
+}
 #profile .contextSummary{grid-column:1/-1;max-width:76ch}
 #lists section>a{display:inline-block;margin-top:8px;color:var(--blue)}
 #lifeStory{max-width:70ch;margin:24px 0 32px}
