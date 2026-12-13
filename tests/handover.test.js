@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const { createDomEnv } = require('./helpers/dom_env');
 
 const handoverIds = [
-  ['roster', 'nav'], ['all', 'button'], ['date', 'span'],
+  ['brand','a'], ['appName','b'], ['manage','button'], ['roster', 'nav'], ['all', 'button'], ['date', 'span'],
   ['more', 'details'], ['switchProfiles', 'a'], ['print', 'button'],
   ['reset', 'button'], ['notice', 'p'], ['identity', 'div'],
   ['heading', 'h1'], ['subtitle', 'p'], ['edit', 'button'],
@@ -171,4 +171,38 @@ test('legacy v1 profiles stay isolated and missing v1 redirects to handover.html
   assert.equal(env.doc._demoEl.textContent, 'Earlier demo');
   assert.equal(env.doc.getElementById('reset').hidden, true);
   assert.match(env.doc.getElementById('wall').textContent, /Legacy Resident/);
+});
+
+test('manage roster, stock and branding across reload, archive and restore', async () => {
+  const {doc,store} = bootHandover();
+  const get = id => doc.getElementById(id);
+  const click = name => findButton(get('lists'),name).dispatch('click');
+  const save = async values => {
+    const form = get('form');
+    for (const [name,value] of Object.entries(values)) {
+      form.elements.find(field => field.name === name).value = value;
+    }
+    await form.dispatch('submit');
+    assert.equal(get('error').textContent,'');
+  };
+  get('manage').dispatch('click');
+  click('Add resident');
+  await save({name:'Casey Example',age:'32',stock:'Example A\nExample B'});
+  assert.equal(get('roster').children.length,6);
+  click('Rename app');
+  await save({appName:'Demo House'});
+  click('Archive');
+  await save({});
+  assert.equal(get('roster').children.length,5);
+  get('all').dispatch('click');
+  assert.doesNotMatch(get('wall').textContent,/Sam Patel/);
+  assert.match(get('wall').textContent,/Example B/);
+  const reloaded = bootHandover({storageData:Object.fromEntries(store)});
+  const page = reloaded.doc;
+  assert.equal(page.getElementById('appName').textContent,'Demo House');
+  page.getElementById('manage').dispatch('click');
+  findButton(page.getElementById('lists'),'Restore').dispatch('click');
+  await page.getElementById('form').dispatch('submit');
+  assert.equal(page.getElementById('roster').children.length,6);
+  assert.match(page.getElementById('roster').textContent,/Sam Patel/);
 });

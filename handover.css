@@ -165,3 +165,8 @@ dialog :is(input,textarea,select){display:block;width:100%;margin-top:5px}
 .stockReview summary{list-style:revert;letter-spacing:normal;color:var(--blue);font-weight:600;padding:4px 0;font-size:14px}
 .stockReview ul{margin:8px 0 16px;padding-left:20px}
 .stockReview p{color:var(--muted)}
+#manage{color:var(--blue);width:100%;font-size:14px;padding:12px 0}
+.brand{overflow-wrap:anywhere}
+.management{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.face.initials{display:grid;place-items:center;background:#eaf1ff;color:#214fae;font-weight:600}
+@media(max-width:700px){#manage{font-size:12px}}

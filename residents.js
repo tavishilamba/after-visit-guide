@@ -123,6 +123,7 @@ const Residence = (() => {
     ['Epilim', 'Procyclidine', 'Vitamin B compound strong', 'Promethazine', 'Thiamine']
   ];
   function stockReview(person,index) {
+    if (Array.isArray(person.stock)) return person.stock;
     return histories[index]?.[0] === person.name ? [...dailyStock[index]] : [];
   }
 
