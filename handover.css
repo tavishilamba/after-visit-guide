@@ -135,6 +135,14 @@ dialog :is(input,textarea,select){display:block;width:100%;margin-top:5px}
 #wall strong{font-size:18px}
 #wall p{margin-top:6px;font-weight:400;font-size:14px;color:#455873}
 #wall button:hover strong{text-decoration:underline}
+#wallControls:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+#wallControls label{font-weight:600}
+.wallCard{min-width:0;overflow-wrap:anywhere}
+.wallCard>button{width:100%}
+.roundSummary{border-top:1px solid var(--border);margin-top:12px;padding-top:9px}
+.roundSummary h3{font-size:14px;margin:0}
+.roundRecord{display:grid;justify-items:start;gap:3px;margin-top:7px;font-size:14px}
+.roundRecord .tag{font-size:11px;white-space:normal}
 #profile .contextSummary{grid-column:1/-1;max-width:76ch}
 #lists section>a{display:inline-block;margin-top:8px;color:var(--blue)}
 @media print{

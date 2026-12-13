@@ -48,7 +48,19 @@ function load() {
 }
 let tab = historyLink ? 'Medical history' : 'Wall';
 let dateFilter = '';
+let wallDate = '';
 let printing = false;
+byId('wallDate').onchange = event => {
+  const day = event.target.value;
+  wallDate = day === now().slice(0,10) ? '' : day;
+  render();
+};
+byId('today').onclick = () => { wallDate = ''; render(); };
+function updateWallDay() {
+  if (people && tab === 'Wall' && !wallDate && byId('wallDate').value !== now().slice(0,10)) render();
+}
+window.setInterval(updateWallDay,60000);
+document.addEventListener('visibilitychange',() => { if (!document.hidden) updateWallDay(); });
 function choose(index) {
   selected = index;
   if (index < 0) tab = 'Wall';
@@ -163,6 +175,23 @@ function symptomSupport(person) {
     'This demo has no verified as-needed (PRN) prescription for ' + person.name + '. A symptom or routine medication entry alone cannot authorise a dose. In real care, trained staff must check the person’s current prescription, MAR and individual PRN plan for the indication, dose, route, interval, daily limit and last dose. If instructions are missing or unclear, seek advice from the prescriber or pharmacist before giving anything. Record what happened, any authorised medicine given and the response.',
     'CQC · When required medicines in adult social care','https://www.cqc.org.uk/guidance-regulation/adult-social-care/medicines-information-adult-social-care-services/when-required-medicines-adult-social-care');
 }
+function roundSummary(period,entries) {
+  const block = element('div','','roundSummary');
+  block.append(element('h3',period));
+  if (!entries.length) block.append(element('p','No check scheduled','meta'));
+  for (const entry of entries) {
+    const row = element('div','','roundRecord');
+    row.append(element('span',entry.title));
+    const pending = entry.status === 'Unconfirmed';
+    const time = entry.when.slice(11,16);
+    const label = pending ? (period === 'Evening' ? 'Due for check' : 'Unconfirmed') : entry.status;
+    const tone = pending ? 'amber' : entry.status === 'Taken' ? 'green' : 'red';
+    row.append(element('small','Scheduled ' + time,'meta'),element('span',label,'tag ' + tone));
+    if (!pending && entry.recorded) row.append(element('small','Logged ' + format(entry.recorded) + (entry.staff ? ' · ' + entry.staff : ''),'meta'));
+    block.append(row);
+  }
+  return block;
+}
 function render() {
   const person = people[selected];
   const section = printing ? 'Overview' : tab;
@@ -182,13 +211,19 @@ function render() {
   tabs.replaceChildren();
   const wall = byId('wall');
   wall.hidden = section !== 'Wall';
+  byId('wallControls').hidden = wall.hidden;
+  const day = wallDate || now().slice(0,10);
+  byId('wallDate').value = day;
   wall.replaceChildren();
   if (!wall.hidden) people.forEach((resident,index) => {
     const tile = button('',() => choose(index));
     const intro = previous ? '' : Residence.story(resident,index)[0];
     tile.append(portrait(index),element('strong',resident.name),element('span','Age ' + resident.age,'meta'));
     if (intro) tile.append(element('p',intro));
-    wall.append(tile);
+    const card = element('div','','wallCard');
+    const rounds = Residence.wallRounds(resident,day);
+    card.append(tile,roundSummary('Morning',rounds.Morning),roundSummary('Evening',rounds.Evening));
+    wall.append(card);
   });
   const labels = person ? ['Overview','Medical history','Medications','Symptom support','Family','Calendar','Handover']
                         : ['Wall','Overview','Medications','Calendar','Handover'];
