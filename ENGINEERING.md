@@ -105,3 +105,5 @@ AV-20261213-01: 25 Node tests passed. BrowserOS verified the white rail, five de
 ## Wall medication summaries · issue #17
 
 AV-20261213-02. The wall groups existing Medicine entries by resident, scheduled local date and round. It shows scheduled times separately from logged outcomes, and leaves missing rounds empty. Today follows the device date; choosing a historical date keeps the wall on that date. Local verification passed 26 tests. BrowserOS verified all five cards, today's outstanding evening check, and the previous day's Taken and Declined records with staff attribution.
+
+AV-20261213-03 (#19). Five fictional, four-paragraph narratives reuse the profile-name and roster-position guard. The individual Medical history view displays the narrative ahead of the existing profile summary and chronology. BrowserOS checked all five headings, paragraphs and timeline counts. Node tests passed 27/27.

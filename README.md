@@ -59,3 +59,5 @@ node --test tests/guide.test.js tests/residents.test.js
 ## Fictional timelines
 
 Open [Medical history](https://tavishilamba.github.io/after-visit-guide/handover.html?profiles=13#history-2) and choose another portrait to compare five examples. The events and dates are fictional. Editing the summary preserves the example timeline. Renaming a resident hides it so another name does not inherit that story.
+
+In Medical history, each current fictional resident has a personal story above their dated timeline. Switching portraits keeps this tab open.
