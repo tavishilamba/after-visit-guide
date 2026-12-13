@@ -145,6 +145,8 @@ dialog :is(input,textarea,select){display:block;width:100%;margin-top:5px}
 .roundRecord .tag{font-size:11px;white-space:normal}
 #profile .contextSummary{grid-column:1/-1;max-width:76ch}
 #lists section>a{display:inline-block;margin-top:8px;color:var(--blue)}
+#lifeStory{max-width:70ch;margin:24px 0 32px}
+#lifeStory p{margin:14px 0;font-size:16px;line-height:1.72;color:#28384e}
 @media print{
  aside,.primary,#more,#tabs,#edit,#notice,.outcome .text{display:none!important}
  main{padding:0;margin:0}

@@ -3,6 +3,13 @@ const assert = require('node:assert/strict');
 const home = require('../residents');
 const people = home.example(new Date(2026,11,31,12));
 const medicine = people[0].entries[1];
+test('each fictional narrative is tied to the matching resident and roster position', () => {
+  for (const [index,person] of people.entries()) {
+    assert.ok(home.lifeStory(person,index).length >= 3);
+    assert.deepEqual(home.lifeStory(person,(index+1)%people.length),[]);
+    assert.deepEqual(home.lifeStory({...person,name:'Another person'},index),[]);
+  }
+});
 test('wall shows only this resident’s dated morning and evening medicine records in order', () => {
   const made = (when,status,title) => ({kind:'Medicine',when,status,title});
   const late = made('2026-12-31T10:30','Declined','B');

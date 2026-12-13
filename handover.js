@@ -237,6 +237,14 @@ function render() {
     control.setAttribute('aria-pressed',String(tab === label));
     tabs.append(control);
   }
+  const biography = byId('lifeStory');
+  const paragraphs = person && section === 'Medical history' && !previous ? Residence.lifeStory(person,selected) : [];
+  biography.hidden = !paragraphs.length;
+  biography.replaceChildren();
+  if (paragraphs.length) {
+    biography.append(element('h2',person.name.split(' ')[0] + '’s story'),
+      element('small','Fictional life history','meta'),...paragraphs.map(text => element('p',text)));
+  }
   const profile = byId('profile');
   profile.replaceChildren();
   const fields = {

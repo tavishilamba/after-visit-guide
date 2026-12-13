@@ -58,6 +58,41 @@ const Residence = (() => {
   function story(person,index) {
     return histories[index]?.[0] === person.name ? stories[index] : [];
   }
+  const lifeStories = {
+    'Sam Patel': [
+      'Sam can draw the front of the old library from memory, right down to the chipped stone above its door. In the spring of 2012 he knew exactly when the library opened. After his parents asked him to leave in March, he spent a few weeks on friends’ sofas. By May he was sleeping outside. The library was somewhere he could sit with his sketchbook for an afternoon without having to explain why he was there.',
+      'Sam remembers September 2012 as the point when he began using drugs to get through nights spent cold, frightened and awake. In February 2013 he became ill and went to hospital. On discharge, someone asked for the address they should write to. That question stayed with him. The practical problem of receiving a letter outlasted the hospital stay.',
+      'Moving into supported housing in June 2014 meant having a front door and a letterbox of his own. Trust took longer. One recovery worker used to meet him on Thursdays. When she was away, she told him in advance who would be coming. After a few weeks he started bringing his drawings along. An accident in 2022 made even short car journeys frightening again. He began seeing a trauma counsellor and sometimes worked out a walking route to an appointment by drawing the buildings along the way.',
+      'In April 2025 he and his sister Mira met for tea. They have stayed in touch, on terms they chose together. These days Sam likes to keep the next appointment on a slip of paper by the door. If the time changes, he wants to hear it from someone who knows him. Some mornings he asks for company on the walk to the surgery. On others he has already put his sketchbook in his pocket and wants to go alone.'
+    ],
+    'Ruth Evans': [
+      'On the bus to college Ruth builds playlists exactly long enough for the journey. Her brother Ben sends suggestions, usually songs that make her roll her eyes. He was also the person she wanted beside her in October 2023 when she gave birth. She remembers him trying to fasten the tiny poppers on a sleepsuit with hands that looked far too big for the job.',
+      'Ruth had gone to her GP about her drug use in August 2022. During pregnancy she met her midwife and recovery worker to talk about where she would live and how she would look after the baby. On 11 October 2023, five days after the birth, children’s services arranged for the baby to live with foster carers. The assessment described concerns about ongoing drug use and the care she could provide at that time. For Ruth, the immediate reality was going home with the hospital bag she had packed for two.',
+      'In November she told a mental health practitioner that she had harmed herself after the separation. Together they wrote down who she could turn to when she felt overwhelmed. Later, after a contact visit, she found herself in a busy lounge with three people asking how it had gone. She wanted to tell Ben one small, happy thing about the visit before answering anybody else. That evening helped her find the words to ask for privacy.',
+      'When college started in September 2025, she moved her recovery appointments around her classes. She liked being the person a classmate asked for lecture notes. On a difficult afternoon, a familiar member of staff can offer a cup of tea and a quieter place to sit. Ruth might talk about her child, ask to call Ben, or want help finding the bus timetable. She wants to be the one who chooses where that conversation goes.'
+    ],
+    'Amina Khan': [
+      'Amina and her sister Leila grow herbs on a windowsill. Leila buys the plants and loses the labels. Amina keeps track of which pot needs turning and writes the names on strips of card. She has kept a paper diary for years, with shopping lists tucked between pages of appointments and small things she wants to remember.',
+      'In June 2018 Amina found it difficult to follow conversations at work while she was hearing voices. She asked Leila to come to the GP because she worried she would lose her place halfway through describing it. When a specialist recorded a diagnosis of schizophrenia in March 2019, Amina asked for the explanation in writing. She wanted to read it at her own pace and come back with questions in her own words.',
+      'By August 2024 she had slept very little for several nights and felt increasingly distressed. She agreed to go into hospital. One meeting from that stay stands out. Several people introduced themselves in quick succession and, by the time a question reached her, she was still trying to remember the first person’s name. At her September discharge meeting, she and her community nurse sat together with her diary and wrote in the first home visit before she left.',
+      'Ahead of a review, Amina sometimes marks one question with a star. It is the one she wants answered even if she gets tired. A quiet room and a pause after each question give her time to speak. She and Leila are close, and some weeks she invites her along. On other weeks she would rather tell her sister about the appointment afterwards, over the windowsill plants.'
+    ],
+    'Leo Brooks': [
+      'Leo used to be the one texting everyone to see who was up for five-a-side. He liked the music on the way there almost as much as the game. He was already fitting asthma reviews around work in 2019, but he usually knew which evenings would be his. That changed when his shifts began rotating in autumn 2023.',
+      'After a late shift he could be exhausted on the bus and wide awake by the time he got into bed. On other nights he fell asleep easily, then watched the room get lighter after waking in the early hours. He stopped saying yes to football until the last minute. His brother Jay kept sending him the kick-off time anyway, which Leo appreciated.',
+      'At his January 2024 GP appointment, insomnia was recorded and Leo decided to keep a sleep diary. Some entries were just a shift time and two words about the next day. One described getting on the right bus, riding past his stop and arriving too late for a morning appointment. In June 2025 he explained why afternoon appointments and a short text were easier for him to manage.',
+      'For the home visit planned in December 2026, Leo has marked a few diary pages he wants to show the doctor. Other pages have personal thoughts in the margins. He would like someone to ask which pages he wants printed. What he hopes to get across is how a poor night follows him into the afternoon, including the days when he looks wide awake and still struggles to keep up with a conversation.'
+    ],
+    'June Green': [
+      'June collects scraps of colour for her design portfolio. A bus ticket, a twist of thread and a corner of a magazine page can sit together for weeks before she decides what to make of them. Her cousin Alex is good company for this. They can sit at the same table for an hour, working on different things, without either feeling obliged to fill the silence.',
+      'In November 2020 June spoke about an experience that had left her anxious when people arrived unexpectedly. She chose to keep the details private. When counselling began in March 2021, one of the first things she and the counsellor settled was where to sit. Being able to choose a familiar room made it easier for her to come back the following week.',
+      'During 2023 June grew tired enough that even laying out her materials felt like a job for another day. She wanted a chance to describe the tiredness in its own right. Her GP investigated it and recorded an underactive thyroid in July. June remembers the relief of having time in that conversation for both the anxiety and the way her body felt.',
+      'She began a part-time design course in September 2025. Her timetable now hangs beside the worktable, and advance notice of a visit means she can finish a class or clear a space for Alex. She might welcome a visit in the lounge one afternoon and prefer a short walk another day. A text asking what would suit her gives her a chance to look forward to seeing someone.'
+    ]
+  };
+  function lifeStory(person,index) {
+    return histories[index]?.[0] === person.name ? lifeStories[person.name] : [];
+  }
   function round(when) {
     const hour = Number(when.slice(11,13));
     if (hour >= 5 && hour < 12) return 'Morning';
@@ -126,6 +161,6 @@ const Residence = (() => {
     if (['Declined','Not given','Unknown','Cancelled'].includes(status) && !note.trim()) throw Error('Add a reason or handover note.');
     return {...entry, status, staff:staff.trim(), note:note.trim(), recorded:now};
   }
-  return {example, localDate, active, outstanding, record, timeline, story, round, wallRounds};
+  return {example, localDate, active, outstanding, record, timeline, story, lifeStory, round, wallRounds};
 })();
 if (typeof module !== 'undefined') module.exports = Residence;
