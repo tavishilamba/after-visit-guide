@@ -48,6 +48,23 @@ const Residence = (() => {
     if (!record || record[0] !== person.name) return [];
     return record[1].map(([date, title, text]) => ({date, title, text}));
   }
+  const stories = [
+    ['Enjoys sketching buildings and planning walking routes.', 'After years of uncertain housing, familiar staff and reliable arrangements matter to Sam. Counselling and reconnecting with Mira have helped him rebuild a routine. Before a GP visit he likes a written agenda and the choice of company on the journey.'],
+    ['Studies at college and likes making playlists for the bus.', 'College gives Ruth structure alongside weekly recovery appointments. Family contact can bring both joy and grief. She wants to choose whether to talk afterwards and whether her brother is involved in discussions.'],
+    ['Likes gardening with her sister and keeping a paper diary.', 'Amina is settling back into home life after hospital care. Planning visits with her community nurse helps her retain control of her week. A short written summary after appointments lets her revisit decisions in her own time.'],
+    ['Enjoys music and playing five-a-side when his shifts allow.', 'Rotating shifts disrupted Leo’s sleep and made early appointments hard to attend. He wants to take his own sleep diary to the doctor and choose what to share. When talking about a difficult night, ask how it affected his day and what he would like recorded.'],
+    ['Is building a portfolio for her part-time design course.', 'June balances counselling and physical-health appointments with her course. Unexpected visits can leave her unsettled. Agreeing the time, place and people beforehand helps her decide how to take part.']
+  ];
+  function story(person,index) {
+    return histories[index]?.[0] === person.name ? stories[index] : [];
+  }
+  function round(when) {
+    const hour = Number(when.slice(11,13));
+    if (hour >= 5 && hour < 12) return 'Morning';
+    if (hour >= 12 && hour < 17) return 'Afternoon';
+    if (hour >= 17 && hour < 22) return 'Evening';
+    return 'Night';
+  }
   function localDate(date) {
     const offset = date.getTimezoneOffset() * 60000;
     return new Date(date.getTime() - offset).toISOString().slice(0, 16);
@@ -68,12 +85,13 @@ const Residence = (() => {
       ['June Green', 27, 'Anxiety following trauma · Underactive thyroid', 'June is working with a counsellor and has started a part-time design course.', 'Adhesive dressings', 'Alex Green · cousin', 'June likes advance notice of visitors and time to decide where to meet.', 'Levothyroxine', 'Family', 'Alex visiting after lunch', 'Confirm June’s preferred meeting place for the visit']
     ];
     return people.map(([name, age, conditions, history, allergies, kin, support, medication, visit, place, task], index) => {
+      const evening = ['Emollient cream','Prescribed acne gel','Lubricating eye drops','Beclometasone inhaler','Emollient ointment'][index];
       const previous = {
         kind:'Medicine', title:medication, when:at(-1, 8), status:index === 2 ? 'Declined' : 'Taken',
         staff:'Jo', recorded:at(-1, 8, 10), note:index === 2 ? 'Shift lead informed. See handover task.' : 'Sample entry from the previous shift.'
       };
       return {
-        name, age, conditions, history, allergies, kin, support, medication,
+        name, age, conditions, history, allergies, kin, support, medication:[...new Set([medication,evening])].join(' · '),
         phone:'07700 90010' + index,
         entries:[
           previous,
@@ -81,6 +99,7 @@ const Residence = (() => {
           {kind:visit, title:place, when:at(1, 10 + index), status:'Planned'},
           {kind:'Task', title:task, when:at(0, 16), status:'Open'},
           {kind:'Task', title:'Updated the shared calendar', when:at(-1, 15), status:'Done', staff:'Jo', recorded:at(-1, 15, 5), note:'Visit confirmed.'},
+          {kind:'Medicine', title:evening, when:at(0,20), status:'Unconfirmed'},
           ...(index === 2 ? [{kind:'Task', title:'Confirm follow-up with shift lead about yesterday’s declined entry', when:at(0, 9), status:'Open'}] : [])
         ]
       };
@@ -98,6 +117,6 @@ const Residence = (() => {
     if (['Declined','Not given','Unknown','Cancelled'].includes(status) && !note.trim()) throw Error('Add a reason or handover note.');
     return {...entry, status, staff:staff.trim(), note:note.trim(), recorded:now};
   }
-  return {example, localDate, active, outstanding, record, timeline};
+  return {example, localDate, active, outstanding, record, timeline, story, round};
 })();
 if (typeof module !== 'undefined') module.exports = Residence;
