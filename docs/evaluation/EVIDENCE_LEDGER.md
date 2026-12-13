@@ -1,0 +1,39 @@
+# Engineering Evidence Ledger
+
+Historical evidence is preserved verbatim from `ENGINEERING.md` and never replaced. New increments append structured records below.
+
+## Historical Prototype Records (2026-12-09 to 2026-12-13)
+
+- **AV-20261209-01** (`#1`, baseline `fe8581e`, Windows, Node `v24.14.0`, Python HTTP + BrowserOS): Initial `node --test tests/guide.test.js` failed 3/17 (missed singular `pill`/`tablet`). Added singular forms; final `node --check app.js` and `node --test tests/guide.test.js` passed `17/17`. Four runtime assets measured 16,829 bytes. Browser walkthrough verified edited details (`6.8`, `Lipitor`), breakfast swap, and 4 GP questions. *Open:* print dialog, mobile, AT, clinical/patient review.
+- **AV-20261209-02** (`#1`, PR `#2`, Windows, Node 24, BrowserOS): Passed `17/17` engine tests and syntax check. BrowserOS completed all 4 walkthrough steps (`6.2 mmol/L`, atorvastatin, semi-skimmed milk swap, 3 GP questions). Fixed punctuation encoding damage found on first render.
+- **AV-20261209-03** (`#3`, PR `#4`, Windows, Node 24, BrowserOS): `21/21` Node tests passed. Two-tab BrowserOS check confirmed Taylor's task visible and completed by Alex; unknown atorvastatin outcome created review task.
+- **AV-20261209-04** (`#5`, PR `#6`, Windows, Node 24, BrowserOS): `21/21` Node tests passed. Viewport checks at `375px` and `1351px` CSS pixels showed zero overflow; Amina family/med tabs and Ruth task save verified.
+- **AV-20261209-05** (`#7`, PR `#8`, Windows, Node 24, BrowserOS): `21/21` Node tests passed. Viewport checks at `360px`, `795px`, and `1351px` showed zero horizontal overflow; permanent sidebar and navigation verified.
+- **AV-20261209-06** (`#9`, PR `#10`, Windows, Node 24, BrowserOS): `22/22` Node tests passed. Verified 5 younger adult portraits and `v1`/`v2` profile separation.
+- **AV-20261209-07** (`#11`, PR `#12`, Windows, Node 24, BrowserOS): Initial CSP blocked portrait sheet (`status 0`, 0 bytes). Added `img-src 'self'` and `tests/portraits.test.js`; `23/23` Node tests passed and BrowserOS decoded the `768x512` sheet.
+- **AV-20261209-08** (`#13`, PR `#14`, Windows, Node 24, BrowserOS): `24/24` Node tests passed. Verified 31 dated events across 5 timelines, name/index guard, and `#history-2` deep link.
+- **AV-20261213-01** (`#15`, PR `#16`, Windows, Node 24, BrowserOS): `25/25` Node tests passed. BrowserOS verified white navigation rail, 5 decoded wall photos, morning/evening schedule headings, and symptom-support links.
+- **AV-20261213-02** (`#17`, PR `#18`, Windows, Node 24, BrowserOS): `26/26` Node tests passed. BrowserOS verified all 5 wall cards, today's pending evening check, and previous day `Taken`/`Declined` records.
+- **AV-20261213-03** (`#19`, PR `#20`, Windows, Node 24, BrowserOS): `27/27` Node tests passed. BrowserOS verified all 5 four-paragraph narratives and timeline counts.
+- **AV-20261213-03b** (`#21`, PR `#22`, BrowserOS — *Note: PR `#22` lacked an explicit execution ID/commit SHA in `ENGINEERING.md`, logged here for completeness*): Verified 5 wall profile buttons, Sam Patel Medical history, and shared Calendar; `27/27` Node tests noted in PR `#22`.
+
+---
+
+## Structured Verification Runs
+
+### AV-20261213-04 — Baseline Inspection & P0 Governance Verification (`#23`)
+
+- **Date:** 2026-12-13
+- **Environment:** Windows, Node `v24.14.0`, Git `2.54.0.windows.1`
+- **Requirement / Work IDs:** `FND-001`, `FND-002`, `FND-003`, `SEC-004`, `OPS-001` · Issue `#23`
+- **Baseline Commit:** `005352a57cc5012baaa402aa1405d4f7d175a587` (`main`) → candidate branch `chore/engineering-foundation`
+- **Commands Executed:**
+  - `node --check app.js`
+  - `node --check guide.js`
+  - `node --check handover.js`
+  - `node --check residents.js`
+  - `node scripts/validate_governance.mjs`
+  - `node --test tests/*.test.js`
+- **Expected Results:** Zero syntax errors across all 4 JS files, valid machine-readable RTM and security/CSP checks, and 100% Node test pass rate.
+- **Actual Results:** **PASS** — `node --check` exited 0 on all 4 JS files; `node scripts/validate_governance.mjs` printed `Governance, traceability, and static security checks passed.`; `node --test tests/*.test.js` passed `28/28` (`0` failed, `0` skipped, duration `243.2ms`).
+- **Known Limitations:** DOM/Web Lock behaviour in `app.js` and `handover.js` remains unverified by automated tests (`TD-001`); independent clinical & usability review (`#1`) remains open.
