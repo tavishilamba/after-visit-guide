@@ -22,12 +22,12 @@ test('wall shows only this resident’s dated morning and evening medicine recor
   evening.status = 'Unknown';
   assert.equal(home.wallRounds(resident,'2026-12-31').Evening[0].status,'Unknown');
 });
-test('each resident has a biography and independent morning and evening checks', () => {
+test('each resident has a biography and only scheduled medicine checks', () => {
   for (const [index,p] of people.entries()) {
     assert.equal(home.story(p,index).length,2);
     assert.deepEqual(home.story({...p,name:'Other person'},index),[]);
     const checks = home.outstanding(p).filter(e => e.kind === 'Medicine');
-    assert.deepEqual(checks.map(e => home.round(e.when)),['Morning','Evening']);
+    assert.deepEqual(checks.map(e => home.round(e.when)),index === 3 ? ['Morning','Evening'] : ['Morning']);
     assert.ok(checks.every(e => p.medication.includes(e.title) && e.status === 'Unconfirmed'));
   }
   assert.equal(home.round('2026-12-13T13:00'),'Afternoon');
@@ -73,4 +73,15 @@ test('staff outcomes are dated, final, and separate from other residents', () =>
 test('completed work leaves the open queue', () => {
   const item = home.record(people[0].entries[3],'Done','Sam','Booked','2026-12-31T14:00');
   assert.deepEqual(home.outstanding({entries:[item]}),[]);
+});
+
+test('daily stock examples stay separate from scheduled outcomes and renamed profiles', () => {
+  for (const [index,person] of people.entries()) {
+    const names = home.stockReview(person,index);
+    assert.ok([4,5].includes(names.length));
+    assert.equal(new Set(names).size,names.length);
+    assert.ok(person.entries.every(entry => !names.includes(entry.title)));
+    assert.deepEqual(home.stockReview({...person,name:'Different person'},index),[]);
+  }
+  assert.ok(people[1].entries.some(e => e.kind === 'Task' && e.title.includes('private check-in')));
 });

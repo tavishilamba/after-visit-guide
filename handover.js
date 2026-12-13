@@ -192,6 +192,19 @@ function roundSummary(period,entries) {
   }
   return block;
 }
+function addStockReview(container, resident, index, compact) {
+  if (previous || printing) return;
+  const names = Residence.stockReview(resident,index);
+  if (!names.length) return;
+  const panel = element('details','','stockReview');
+  panel.open = !compact;
+  panel.append(element('summary','Daily stock review (' + names.length + ')'),
+    element('p','Fictional stock only. Verify prescriptions separately.','meta'));
+  const list = element('ul','');
+  for (const name of names) list.append(element('li',name));
+  panel.append(list);
+  container.append(panel);
+}
 function render() {
   const person = people[selected];
   const section = printing ? 'Overview' : tab;
@@ -224,6 +237,7 @@ function render() {
     const card = element('div','','wallCard');
     const rounds = Residence.wallRounds(resident,day);
     card.append(tile,roundSummary('Morning',rounds.Morning),roundSummary('Evening',rounds.Evening));
+    addStockReview(card,resident,index,true);
     wall.append(card);
   });
   const labels = person ? ['Overview','Medical history','Medications','Symptom support','Family','Calendar','Handover']
@@ -305,6 +319,7 @@ function render() {
       (printing || !dateFilter || entry.when.startsWith(dateFilter)) && (section !== 'Family' || entry.kind === 'Family')));
   }
   if (section === 'Medications') {
+    if (person) addStockReview(lists,person,selected,false);
     lists.append(element('p','Fictional scheduled checks only. Times shown are sample record times on this device. Use the authorised medicines administration record (MAR) for actual administration.','meta'));
     for (const period of ['Morning','Afternoon','Evening','Night']) {
       const items = checks.filter(row => Residence.round(row.entry.when) === period);

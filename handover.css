@@ -160,3 +160,8 @@ dialog :is(input,textarea,select){display:block;width:100%;margin-top:5px}
  section h2{break-after:avoid}
  body{font-size:12px}
 }
+
+.stockReview{border-top:1px solid var(--border);margin-top:14px;padding-top:10px}
+.stockReview summary{list-style:revert;letter-spacing:normal;color:var(--blue);font-weight:600;padding:4px 0;font-size:14px}
+.stockReview ul{margin:8px 0 16px;padding-left:20px}
+.stockReview p{color:var(--muted)}
