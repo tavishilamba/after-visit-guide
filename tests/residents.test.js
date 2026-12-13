@@ -3,6 +3,18 @@ const assert = require('node:assert/strict');
 const home = require('../residents');
 const people = home.example(new Date(2026,11,31,12));
 const medicine = people[0].entries[1];
+test('wall shows only this resident’s dated morning and evening medicine records in order', () => {
+  const made = (when,status,title) => ({kind:'Medicine',when,status,title});
+  const late = made('2026-12-31T10:30','Declined','B');
+  const early = made('2026-12-31T08:00','Taken','A');
+  const evening = made('2026-12-31T20:00','Unconfirmed','C');
+  const resident = {entries:[late,evening,early,{...early,kind:'Task'},
+    {...early,when:'2026-12-30T08:00'}, {...early,when:'2026-12-31T13:00'}]};
+  assert.deepEqual(home.wallRounds(resident,'2026-12-31'),{Morning:[early,late],Evening:[evening]});
+  assert.deepEqual(home.wallRounds(resident,'2027-01-01'),{Morning:[],Evening:[]});
+  evening.status = 'Unknown';
+  assert.equal(home.wallRounds(resident,'2026-12-31').Evening[0].status,'Unknown');
+});
 test('each resident has a biography and independent morning and evening checks', () => {
   for (const [index,p] of people.entries()) {
     assert.equal(home.story(p,index).length,2);

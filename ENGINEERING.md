@@ -101,3 +101,7 @@ AV-20261209-08 (#13). Five explicitly fictional timelines contain 31 dated event
 
 The default wall shows interests and fictional portraits. The profile contains the detailed context; the saved v2 schema remains compatible. New sample schedules have separate morning and evening events. Existing records are never silently supplemented with new medicine checks. Symptom support links to the NHS panic disorder, insomnia and shortness of breath pages and the CQC guidance on when-required medicines. It never selects a rescue drug. Independent clinical review remains open.
 AV-20261213-01: 25 Node tests passed. BrowserOS verified the white rail, five decoded wall photos, the route from Leo to both schedule headings, and the symptom support and emergency text.
+
+## Wall medication summaries · issue #17
+
+AV-20261213-02. The wall groups existing Medicine entries by resident, scheduled local date and round. It shows scheduled times separately from logged outcomes, and leaves missing rounds empty. Today follows the device date; choosing a historical date keeps the wall on that date. Local verification passed 26 tests. BrowserOS verified all five cards, today's outstanding evening check, and the previous day's Taken and Declined records with staff attribution.

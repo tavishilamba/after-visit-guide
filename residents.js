@@ -65,6 +65,15 @@ const Residence = (() => {
     if (hour >= 17 && hour < 22) return 'Evening';
     return 'Night';
   }
+  function wallRounds(person, day) {
+    const result = {Morning:[], Evening:[]};
+    const records = person.entries.filter(entry => entry.kind === 'Medicine' && entry.when.slice(0,10) === day);
+    for (const entry of records.sort(order)) {
+      const period = round(entry.when);
+      if (result[period]) result[period].push(entry);
+    }
+    return result;
+  }
   function localDate(date) {
     const offset = date.getTimezoneOffset() * 60000;
     return new Date(date.getTime() - offset).toISOString().slice(0, 16);
@@ -117,6 +126,6 @@ const Residence = (() => {
     if (['Declined','Not given','Unknown','Cancelled'].includes(status) && !note.trim()) throw Error('Add a reason or handover note.');
     return {...entry, status, staff:staff.trim(), note:note.trim(), recorded:now};
   }
-  return {example, localDate, active, outstanding, record, timeline, story, round};
+  return {example, localDate, active, outstanding, record, timeline, story, round, wallRounds};
 })();
 if (typeof module !== 'undefined') module.exports = Residence;

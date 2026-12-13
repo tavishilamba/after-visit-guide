@@ -2,6 +2,8 @@
 
 ## Staff handover for five residents
 
+The wall shows each resident’s morning and evening medication records for the selected date. **Taken** reflects a recorded outcome. **Due for check** means an evening check still has no recorded outcome. Select an earlier date to review past rounds or **Today** to return to the current day.
+
 **[Open the resident wall](https://tavishilamba.github.io/after-visit-guide/handover.html)** and choose one of the five portraits. Each profile has a personal introduction, an overview of current priorities, a dated history and shift records. The portraits and names are fictional.
 
 Choose **Resident wall** to return to everyone. **Medications** separates checks by scheduled time. New demo data includes a morning and evening check for each resident. Existing saved records keep their original entries. **Symptom support** links to NHS and CQC guidance about panic, sleep, urgent symptoms and checking a person's authorised as-needed prescription. The demo offers no prescribing function.
