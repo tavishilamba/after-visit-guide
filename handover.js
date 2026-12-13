@@ -8,6 +8,10 @@ const profileFields = {
   allergies:'Allergies', medication:'Medicines on file', support:'Support and preferences',
   kin:'Next of kin and relationship', phone:'Contact number'
 };
+const appearanceFields = {
+  height:'Height', weight:'Weight', features:'Build and features', marks:'Scars and distinguishing marks'
+};
+const units = {height:'cm',weight:'kg'};
 let people;
 const historyLink = /^#history-([1-9]\d*)$/.exec(location.hash);
 let selected = historyLink ? Number(historyLink[1]) - 1 : -1;
@@ -216,6 +220,19 @@ function addStockReview(container, resident, index, compact) {
   panel.append(list);
   container.append(panel);
 }
+function showAppearance(person) {
+  const values = previous ? person.appearance || {} : Residence.appearance(person,selected);
+  const panel = element('section','','appearance');
+  panel.append(element('h2','Physical appearance'));
+  for (const [field,label] of Object.entries(appearanceFields)) {
+    const item = element('div','');
+    const value = values[field];
+    const suffix = units[field] ? ' ' + units[field] : '';
+    item.append(element('b',label),value ? value + suffix : 'Not recorded');
+    panel.append(item);
+  }
+  byId('profile').append(panel);
+}
 function render() {
   if (selected >= 0 && !activeResident(selected)) {
     selected = -1;
@@ -312,6 +329,7 @@ function render() {
         profile.append(detail);
       }
     }
+    if (!printing && ['Overview','Medical history'].includes(section)) showAppearance(person);
     const visibleFields = printing ? Object.keys(profileFields).slice(2) : fields[tab] || [];
     for (const field of visibleFields) {
       const detail = element('div','');
@@ -483,12 +501,21 @@ byId('edit').onclick = () => editProfile(selected);
 function editProfile(index) {
   const adding = index === -1;
   const person = people[index] || {};
+  const appearance = previous ? person.appearance || {} : Residence.appearance(person,index);
   openEditor(index,adding ? 'Add resident' : 'Edit profile','Save profile',(next,data) => {
     const name = data.name.trim().toLowerCase();
     if ((adding || name !== person.name.toLowerCase()) && next.some((other,i) => i !== index && other.name.toLowerCase() === name)) {
       throw Error('Use a distinct name or restore the existing archived profile.');
     }
     const target = adding ? next.push({entries:[]}) - 1 : index;
+    const edits = {};
+    for (const field of Object.keys(appearanceFields)) {
+      const value = data[field].trim();
+      if (value && units[field] && !(Number(value) > 0)) throw Error('Enter a positive measurement or leave it blank.');
+      edits[field] = value;
+    }
+    const changed = Object.keys(edits).some(field => edits[field] !== (appearance[field] || ''));
+    if (adding || changed) next[target].appearance = edits;
     if (!previous) next[target].stock = [...new Set(data.stock.split(/\r?\n/).map(item => item.trim()).filter(Boolean))];
     for (const field of Object.keys(profileFields)) next[target][field] = data[field].trim();
     return next;
@@ -496,6 +523,13 @@ function editProfile(index) {
   for (const [field,label] of Object.entries(profileFields)) {
     const control = input(field,label,person[field] || '',{optional:!['name','age'].includes(field),long:['conditions','history','support','medication'].includes(field)});
     if (field === 'age') Object.assign(control,{type:'number',min:'18',max:'120'});
+  }
+  byId('fields').append(element('h3','Physical appearance'));
+  for (const [field,label] of Object.entries(appearanceFields)) {
+    const unit = units[field];
+    const control = input(field,unit ? label + ' (' + unit + ')' : label,appearance[field] || '',
+      {optional:true,long:!unit,type:unit ? 'number' : 'text'});
+    if (unit) Object.assign(control,{min:'0.1',step:'0.1'});
   }
   if (!previous) input('stock','Daily stock review · one name per line',adding ? '' : Residence.stockReview(person,index).join('\n'),{long:true,optional:true});
   byId('fields').append(element('p','Changing the medicine list keeps existing scheduled checks and past entries.','meta'));

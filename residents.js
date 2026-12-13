@@ -127,6 +127,39 @@ const Residence = (() => {
     return histories[index]?.[0] === person.name ? [...dailyStock[index]] : [];
   }
 
+  const appearanceExamples = [
+    {
+      height:'176', weight:'84',
+      features:'Broad shoulders and a stocky build. Sam has a shaved head, thick dark eyebrows and a close-trimmed beard with a few grey hairs at the chin. He wears rectangular black glasses.',
+      marks:'A flat, pale scar about 4 cm long runs down the outside of his right knee. A small round birthmark sits just above his left elbow.'
+    },
+    {
+      height:'163', weight:'57',
+      features:'Slight build with narrow shoulders. Ruth has short copper hair with a cropped fringe, light freckles across her nose and a small ring in her left nostril. She often wears silver hoop earrings.',
+      marks:'A thin, curved scar about 2 cm long sits on the back of her left hand near the base of the thumb. She has a small brown mole on her right shoulder.'
+    },
+    {
+      height:'168', weight:'69',
+      features:'Medium build with a long, oval face, dark arched eyebrows and dimples when she smiles. Amina often wears a plum headscarf and a grey knitted cardigan.',
+      marks:'A small, round, slightly raised scar on the outside of her left upper arm measures about 1 cm across. A lighter patch of skin is visible on her right wrist.'
+    },
+    {
+      height:'185', weight:'77',
+      features:'Tall and lean with long limbs. Leo has short, tightly coiled black hair, a high forehead and a faint moustache. He often wears a mustard sweatshirt.',
+      marks:'A narrow, healed scar about 5 cm long runs diagonally across the front of his left shin. A small dark birthmark is visible below his right elbow.'
+    },
+    {
+      height:'159', weight:'61',
+      features:'Short stature with a compact build. June has straight dark brown hair extending past her shoulders, a blunt fringe, a tapered chin and a small dimple in her left cheek.',
+      marks:'A faint horizontal scar about 3 cm long lies just above the outside of her right ankle. Two small freckles sit close together on her left forearm.'
+    }
+  ];
+  function appearance(person,index) {
+    if (person.appearance) return person.appearance;
+    if (!person.name || histories[index]?.[0] !== person.name) return {};
+    return {...appearanceExamples[index]};
+  }
+
   function example(now = new Date()) {
     function at(days, hour, minutes = 0) {
       const date = new Date(now);
@@ -175,6 +208,6 @@ const Residence = (() => {
     if (['Declined','Not given','Unknown','Cancelled'].includes(status) && !note.trim()) throw Error('Add a reason or handover note.');
     return {...entry, status, staff:staff.trim(), note:note.trim(), recorded:now};
   }
-  return {example, stockReview, localDate, active, outstanding, record, timeline, story, lifeStory, round, wallRounds};
+  return {example, appearance, stockReview, localDate, active, outstanding, record, timeline, story, lifeStory, round, wallRounds};
 })();
 if (typeof module !== 'undefined') module.exports = Residence;

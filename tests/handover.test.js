@@ -206,3 +206,26 @@ test('manage roster, stock and branding across reload, archive and restore', asy
   assert.equal(page.getElementById('roster').children.length,6);
   assert.match(page.getElementById('roster').textContent,/Sam Patel/);
 });
+
+test('physical descriptions stay inside profiles and measurement edits survive reload', async () => {
+  const {doc,store} = bootHandover();
+  const get = id => doc.getElementById(id);
+  assert.doesNotMatch(get('wall').textContent,/Physical appearance|right knee/);
+  const heights = ['176 cm','163 cm','168 cm','185 cm','159 cm'];
+  for (const [index,height] of heights.entries()) {
+    get('roster').children[index].dispatch('click');
+    const text = get('profile').textContent;
+    assert.ok(text.includes(height));
+    assert.match(text,/\d+ kg/);
+    assert.match(text,/scar /i);
+  }
+  get('edit').dispatch('click');
+  const form = get('form');
+  form.elements.find(field => field.name === 'weight').value = '62.5';
+  form.elements.find(field => field.name === 'marks').value = '';
+  await form.dispatch('submit');
+  const saved = bootHandover({storageData:Object.fromEntries(store)}).doc;
+  saved.getElementById('roster').children[4].dispatch('click');
+  assert.match(saved.getElementById('profile').textContent,/62.5 kg/);
+  assert.doesNotMatch(saved.getElementById('profile').textContent,/right ankle/);
+});
