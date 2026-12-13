@@ -91,21 +91,21 @@
     {
       "id": "FUNC-005",
       "category": "Functional",
-      "issue": "#3, #5, #7, #9, #25",
+      "issue": "#3, #5, #7, #9, #25, #29",
       "adrs": ["docs/decisions/ADR-002.md", "docs/decisions/ADR-004.md"],
       "implementation": ["residents.js", "handover.js", "handover.html"],
       "tests": ["tests/residents.test.js", "tests/handover.test.js"],
-      "evidence": ["AV-20261209-03", "AV-20261209-05", "AV-20261209-06", "AV-20261213-05"],
+      "evidence": ["AV-20261209-03", "AV-20261209-05", "AV-20261209-06", "AV-20261213-05", "AV-20261213-07"],
       "status": "Verified (Unit + Browser)"
     },
     {
       "id": "FUNC-006",
       "category": "Functional",
-      "issue": "#3, #15, #17, #25",
+      "issue": "#3, #15, #17, #25, #28",
       "adrs": ["docs/decisions/ADR-002.md"],
       "implementation": ["residents.js", "handover.js"],
       "tests": ["tests/residents.test.js", "tests/handover.test.js"],
-      "evidence": ["AV-20261209-03", "AV-20261213-01", "AV-20261213-02", "AV-20261213-05"],
+      "evidence": ["AV-20261209-03", "AV-20261213-01", "AV-20261213-02", "AV-20261213-05", "AV-20261213-07"],
       "status": "Verified (Unit + Browser)"
     },
     {
@@ -255,7 +255,7 @@
       "adrs": ["docs/decisions/ADR-004.md"],
       "implementation": ["handover.js"],
       "tests": ["tests/handover.test.js"],
-      "evidence": ["AV-20261209-06", "AV-20261213-05"],
+      "evidence": ["AV-20261209-06", "AV-20261213-05", "AV-20261213-07"],
       "status": "Verified (Unit + Browser)"
     },
     {
