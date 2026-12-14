@@ -83,3 +83,7 @@ Historical evidence is preserved verbatim from `ENGINEERING.md` and never replac
 #### Physical profiles follow-up (#31, FUNC-005)
 
 Local implementation 106262d. BrowserOS displayed Sam’s measurements and distinguishing marks without horizontal overflow and exposed four labelled edit fields. Node DOM checks covered all five profiles, the shared wall, decimal weight edits and clearing marks across reload. Repeated the AV-20261213-07 commands with 44 tests passing. Measurements and marks are fictional. Independent staff review remains open.
+
+### AV-20261214-01 — Separate applications (#32)
+
+Patient branch d4a8b71 and Wellora 4c67b77. On Windows, node --test tests/*.test.js passed 23 patient checks and 22 Wellora checks, including one common quality check in each project. Patient syntax, governance and quality scripts passed. Wellora GitHub Actions passed. In BrowserOS, Wellora opened with five residents, a skip link and resident management. The separate patient page opened Sam’s walkthrough at step one with no horizontal overflow at the tested desktop width. Mobile, print and independent usability checks were not repeated. The old handover.html URL will retire on merge. Wellora requires a separate hosting decision.

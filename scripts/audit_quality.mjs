@@ -4,16 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 
-export const CODE_ASSETS = [
-  'index.html',
-  'style.css',
-  'guide.js',
-  'app.js',
-  'handover.html',
-  'handover.css',
-  'residents.js',
-  'handover.js'
-];
+export const CODE_ASSETS = ['index.html', 'style.css', 'guide.js', 'app.js'];
 
 export const CODE_PAYLOAD_BUDGET_BYTES = 100 * 1024; // 100 KiB (PERF-001)
 const ALLOWED_GUIDANCE_HOSTS = new Set(['www.nhs.uk', 'www.nice.org.uk', 'www.cqc.org.uk']);
@@ -46,7 +37,7 @@ export function auditQuality(baseDir = root) {
   }
 
   // 2. External URLs & noopener noreferrer (SEC-003)
-  for (const rel of ['index.html', 'handover.html', 'guide.js', 'app.js', 'handover.js', 'residents.js']) {
+  for (const rel of CODE_ASSETS.filter(file => !file.endsWith('.css'))) {
     const src = read(rel);
     for (const match of src.matchAll(/https?:\/\/[^\s'"`)<>]+/g)) {
       const parsed = new URL(match[0]);
@@ -63,7 +54,7 @@ export function auditQuality(baseDir = root) {
   }
 
   // 3. Accessibility structure invariants (UX-001)
-  for (const htmlFile of ['index.html', 'handover.html']) {
+  for (const htmlFile of ['index.html']) {
     const html = read(htmlFile);
     if (!/<html[^>]*\blang="en-GB"/i.test(html)) errors.push(`${htmlFile} missing lang="en-GB".`);
     if (!/<title>[^<]+<\/title>/i.test(html)) errors.push(`${htmlFile} missing non-empty <title>.`);

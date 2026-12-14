@@ -1,5 +1,7 @@
 # Software Architecture Description
 
+The current application is After Visit Guide only (#32). Resident features, browser storage, portrait assets and handover checks moved to Wellora. References to them below document the earlier combined prototype.
+
 Aligned with ISO/IEC/IEEE 42010 principles (tailored to a static browser system).
 
 ## 1. System Context and Trust Boundaries

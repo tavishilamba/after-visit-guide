@@ -1,5 +1,7 @@
 # Operations and Release Runbook
 
+The current application is After Visit Guide only (#32). Resident features, browser storage, portrait assets and handover checks moved to Wellora. References to them below document the earlier combined prototype.
+
 ## 1. Local Execution
 
 Serve static files locally (Web Locks require `localhost` / `127.0.0.1` or `https`):
@@ -15,8 +17,6 @@ Open `http://127.0.0.1:8742/` (patient guide) and `http://127.0.0.1:8742/handove
 ```sh
 node --check app.js
 node --check guide.js
-node --check handover.js
-node --check residents.js
 node scripts/validate_governance.mjs
 node --test tests/*.test.js
 ```
