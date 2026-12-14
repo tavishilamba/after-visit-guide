@@ -1,5 +1,7 @@
 # Contributing Guide
 
+The current application is After Visit Guide only (#32). Resident features, browser storage, portrait assets and handover checks moved to Wellora. References to them below document the earlier combined prototype.
+
 All human and AI contributors must follow this workflow and [AGENTS.md](AGENTS.md).
 
 ## Engineering Workflow
@@ -14,8 +16,6 @@ All human and AI contributors must follow this workflow and [AGENTS.md](AGENTS.m
    ```sh
    node --check app.js
    node --check guide.js
-   node --check handover.js
-   node --check residents.js
    node scripts/validate_governance.mjs
    node --test tests/*.test.js
    ```

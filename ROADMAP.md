@@ -1,5 +1,7 @@
 # Roadmap
 
+The current application is After Visit Guide only (#32). Resident features, browser storage, portrait assets and handover checks moved to Wellora. References to them below document the earlier combined prototype.
+
 This roadmap tracks lifecycle progression against [docs/planning/SEMP.md](docs/planning/SEMP.md). Phases do not advance until exit criteria and verification evidence are recorded.
 
 | Phase | Name | Entry Criteria | Key Deliverables & Exit Criteria | Current State |

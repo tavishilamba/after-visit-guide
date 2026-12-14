@@ -1,5 +1,7 @@
 # Risk Register
 
+The current application is After Visit Guide only (#32). Resident features, browser storage, portrait assets and handover checks moved to Wellora. References to them below document the earlier combined prototype.
+
 Aligned with ISO/IEC/IEEE 16085.
 
 | ID | Risk Description | Cause | Likelihood | Impact | Severity | Affected Req | Mitigation & Controls | Residual Risk | Owner | Verification | Status |

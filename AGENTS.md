@@ -1,5 +1,7 @@
 # AI Agent Operating Instructions (`AGENTS.md`)
 
+The current application is After Visit Guide only (#32). Resident features, browser storage, portrait assets and handover checks moved to Wellora. References to them below document the earlier combined prototype.
+
 This repository is the authoritative source of engineering state. Do not rely on conversational memory across sessions.
 
 ## 1. Mandatory Inspection Before Editing
@@ -31,8 +33,6 @@ Before planning or modifying code, inspect:
 - **Required checks before opening/updating a PR:**
   - `node --check app.js`
   - `node --check guide.js`
-  - `node --check handover.js`
-  - `node --check residents.js`
   - `node scripts/validate_governance.mjs`
   - `node --test tests/*.test.js`
 - For UI changes, exercise the modified journey in a browser (keyboard navigation, responsive layout, CSP/console clean) and record actual commands, commit SHA, results, and limitations in [docs/evaluation/EVIDENCE_LEDGER.md](docs/evaluation/EVIDENCE_LEDGER.md).

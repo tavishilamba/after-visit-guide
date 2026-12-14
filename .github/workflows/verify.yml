@@ -13,8 +13,6 @@ jobs:
           node --version
           node --check app.js
           node --check guide.js
-          node --check handover.js
-          node --check residents.js
           node scripts/validate_governance.mjs
           node scripts/audit_quality.mjs
           node --test tests/*.test.js

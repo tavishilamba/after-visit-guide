@@ -70,7 +70,7 @@ export function validateGovernance(baseDir = root) {
     }
   }
 
-  for (const htmlFile of ['index.html', 'handover.html']) {
+  for (const htmlFile of ['index.html']) {
     const html = read(htmlFile);
     if (!/http-equiv="Content-Security-Policy"/i.test(html)) errors.push(`${htmlFile} missing Content-Security-Policy meta tag.`);
     if (!/name="referrer"\s+content="no-referrer"/i.test(html)) errors.push(`${htmlFile} missing no-referrer meta tag.`);
@@ -83,7 +83,7 @@ export function validateGovernance(baseDir = root) {
     ['eval', /\beval\s*\(/],
     ['new Function', /\bnew\s+Function\s*\(/]
   ];
-  for (const jsFile of ['app.js', 'guide.js', 'handover.js', 'residents.js']) {
+  for (const jsFile of ['app.js', 'guide.js']) {
     const src = read(jsFile);
     for (const [label, pattern] of unsafePatterns) {
       if (pattern.test(src)) errors.push(`Unsafe DOM/eval pattern (${label}) detected in ${jsFile}`);
