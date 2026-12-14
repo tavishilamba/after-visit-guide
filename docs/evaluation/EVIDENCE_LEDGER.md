@@ -72,3 +72,14 @@ Historical evidence is preserved verbatim from `ENGINEERING.md` and never replac
 - **Expected Results:** Runtime code payload `< 102,400` bytes, zero SAST/secret/pinning/link/accessibility errors, `41/41` tests passing, and live GitHub Pages patient guide + resident wall interactive with zero horizontal overflow.
 - **Actual Results:** **PASS** — `audit_quality.mjs` measured `76,585 / 102,400` bytes (`index.html` `3751`, `style.css` `4453`, `guide.js` `6876`, `app.js` `4908`, `handover.html` `2644`, `handover.css` `9549`, `residents.js` `21336`, `handover.js` `23068`); `node --test tests/*.test.js` passed `41/41` (`0` failed, `0` skipped); BrowserOS neo verified `index.html` (`value: 6.2`, `med: Atorvastatin`, walkthrough step `1 OF 4`, `overflow: false`) and `handover.html` (`heading: Resident wall`, `wallCards: 5`, `overflow: false`).
 - **Known Limitations:** Independent clinical accuracy review, real user/staff usability evaluation (`#1`), screen-reader AT testing, and physical print verification remain open.
+
+### AV-20261213-07 — Roster and stock review (#28, #29)
+
+- Windows local browser preview, implementation 8cc4c05, FUNC-005 and FUNC-006.
+- Ran node --check for app.js, guide.js, handover.js and residents.js, node scripts/validate_governance.mjs, node scripts/audit_quality.mjs and node --test tests/*.test.js. All checks passed, 43 tests passed and payload measured 82,863 bytes.
+- BrowserOS confirmed five stock disclosures, Enter toggling, profile stock details, new resident and staff name persistence after reload, archive from six to five and restore to six. Wall width matched the 360px client width.
+- Independent clinical, screen reader and staff testing remain open. Existing saved schedules are preserved.
+
+#### Physical profiles follow-up (#31, FUNC-005)
+
+Local implementation 106262d. BrowserOS displayed Sam’s measurements and distinguishing marks without horizontal overflow and exposed four labelled edit fields. Node DOM checks covered all five profiles, the shared wall, decimal weight edits and clearing marks across reload. Repeated the AV-20261213-07 commands with 44 tests passing. Measurements and marks are fictional. Independent staff review remains open.

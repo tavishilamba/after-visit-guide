@@ -1,12 +1,14 @@
 ﻿# After Visit Guide
 
-## Staff handover for five residents
+## Staff handover
+
+Choose **Manage residents** in the sidebar to add a fictional adult, edit their profile and stock names, or rename the staff app in this browser. Archive removes a profile from active views and keeps its records for Restore. Reset replaces all profiles, including archived ones. Open **Overview** or **Medical history** to see fictional height, weight, features and scars. Use **Edit profile** to update them. New residents start with initials and an empty schedule. Stock names never create doses or scheduled checks.
 
 The wall shows each resident’s morning and evening medication records for the selected date. **Taken** reflects a recorded outcome. **Due for check** means an evening check still has no recorded outcome. Select an earlier date to review past rounds or **Today** to return to the current day.
 
 **[Open the resident wall](https://tavishilamba.github.io/after-visit-guide/handover.html)** and choose one of the five portraits. Each profile has a personal introduction, an overview of current priorities, a dated history and shift records. The portraits and names are fictional.
 
-Choose **Resident wall** to return to everyone. **Medications** separates checks by scheduled time. New demo data includes a morning and evening check for each resident. Existing saved records keep their original entries. **Symptom support** links to NHS and CQC guidance about panic, sleep, urgent symptoms and checking a person's authorised as-needed prescription. The demo offers no prescribing function.
+Choose **Resident wall** to return to everyone. **Medications** separates checks by scheduled time. A round can have no scheduled checks. Expand **Daily stock review** to see fictional inventory names separately from recorded outcomes. Existing saved records keep their original entries. **Symptom support** links to NHS and CQC guidance about panic, sleep, urgent symptoms and checking a person's authorised as-needed prescription. The demo offers no prescribing function.
 
 1. Select Sam, choose **Add entry**, and add a task to confirm transport. Use a fictional staff name.
 2. Reopen the board in the same browser. Select **Update status** to record the outcome. Completed work appears with the staff name and time.

@@ -160,3 +160,17 @@ dialog :is(input,textarea,select){display:block;width:100%;margin-top:5px}
  section h2{break-after:avoid}
  body{font-size:12px}
 }
+
+.stockReview{border-top:1px solid var(--border);margin-top:14px;padding-top:10px}
+.stockReview summary{list-style:revert;letter-spacing:normal;color:var(--blue);font-weight:600;padding:4px 0;font-size:14px}
+.stockReview ul{margin:8px 0 16px;padding-left:20px}
+.stockReview p{color:var(--muted)}
+#manage{color:var(--blue);width:100%;font-size:14px;padding:12px 0}
+.brand{overflow-wrap:anywhere}
+.management{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.face.initials{display:grid;place-items:center;background:#eaf1ff;color:#214fae;font-weight:600}
+@media(max-width:700px){#manage{font-size:12px}}
+.appearance{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px 5%;margin:0;padding:18px 0;border-block:1px solid var(--border);overflow-wrap:anywhere;white-space:pre-wrap}
+.appearance h2{grid-column:1/-1;margin:0}
+.appearance div:nth-of-type(n+3){max-width:72ch;line-height:1.6}
+@media(max-width:950px){.appearance div:nth-of-type(n+3){grid-column:1/-1}}

@@ -8,10 +8,18 @@ const profileFields = {
   allergies:'Allergies', medication:'Medicines on file', support:'Support and preferences',
   kin:'Next of kin and relationship', phone:'Contact number'
 };
+const appearanceFields = {
+  height:'Height', weight:'Weight', features:'Build and features', marks:'Scars and distinguishing marks'
+};
+const units = {height:'cm',weight:'kg'};
 let people;
-const historyLink = /^#history-([1-5])$/.exec(location.hash);
+const historyLink = /^#history-([1-9]\d*)$/.exec(location.hash);
 let selected = historyLink ? Number(historyLink[1]) - 1 : -1;
 let snapshot;
+let appName = 'After Visit';
+function activeResident(index) {
+  return people[index] && !people[index].archived;
+}
 const now = () => Residence.localDate(new Date());
 function format(value) {
   return new Date(value).toLocaleString('en-GB', {dateStyle:'medium',timeStyle:'short'});
@@ -42,8 +50,11 @@ function load() {
     switcher.textContent = 'Current profiles';
     byId('reset').hidden = true;
   }
-  people = snapshot ? JSON.parse(snapshot) : Residence.example();
-  if (!Array.isArray(people) || people.length !== 5) throw Error('Invalid demo data.');
+  const saved = snapshot ? JSON.parse(snapshot) : Residence.example();
+  people = Array.isArray(saved) ? saved : saved.people;
+  appName = saved.appName || 'After Visit';
+  byId('manage').hidden = previous;
+  if (!Array.isArray(people) || !people.length || !people.every(person => person && Array.isArray(person.entries))) throw Error('Invalid demo data.');
   render();
 }
 let tab = historyLink ? 'Medical history' : 'Wall';
@@ -73,7 +84,7 @@ function choose(index) {
 }
 byId('all').onclick = () => choose(-1);
 window.addEventListener('hashchange', () => {
-  const link = /^#history-([1-5])$/.exec(location.hash);
+  const link = /^#history-([1-9]\d*)$/.exec(location.hash);
   if (link) {
     tab = 'Medical history';
     choose(Number(link[1]) - 1);
@@ -87,6 +98,10 @@ document.addEventListener('click', event => {
 });
 function portrait(index) {
   const face = element('span','','face face' + index);
+  if (index >= 5) {
+    face.className = 'face initials';
+    face.textContent = people[index].name.split(/\s+/).slice(0,2).map(word => word[0]).join('').toUpperCase();
+  }
   face.setAttribute('aria-hidden','true');
   return face;
 }
@@ -192,7 +207,41 @@ function roundSummary(period,entries) {
   }
   return block;
 }
+function addStockReview(container, resident, index, compact) {
+  if (previous || printing) return;
+  const names = Residence.stockReview(resident,index);
+  if (!names.length) return;
+  const panel = element('details','','stockReview');
+  panel.open = !compact;
+  panel.append(element('summary','Daily stock review (' + names.length + ')'),
+    element('p','Fictional stock only. Verify prescriptions separately.','meta'));
+  const list = element('ul','');
+  for (const name of names) list.append(element('li',name));
+  panel.append(list);
+  container.append(panel);
+}
+function showAppearance(person) {
+  const values = previous ? person.appearance || {} : Residence.appearance(person,selected);
+  const panel = element('section','','appearance');
+  panel.append(element('h2','Physical appearance'));
+  for (const [field,label] of Object.entries(appearanceFields)) {
+    const item = element('div','');
+    const value = values[field];
+    const suffix = units[field] ? ' ' + units[field] : '';
+    item.append(element('b',label),value ? value + suffix : 'Not recorded');
+    panel.append(item);
+  }
+  byId('profile').append(panel);
+}
 function render() {
+  if (selected >= 0 && !activeResident(selected)) {
+    selected = -1;
+    tab = 'Wall';
+  }
+  byId('appName').textContent = appName;
+  byId('brand').setAttribute('aria-label',appName + ' · Patient guide');
+  byId('manage').setAttribute('aria-pressed',String(tab === 'Settings'));
+  document.title = appName + ' · Residents';
   const person = people[selected];
   const section = printing ? 'Overview' : tab;
   if (!printing) {
@@ -200,14 +249,28 @@ function render() {
     if (location.hash !== hash) history.replaceState(null,'',location.pathname + location.search + hash);
   }
   byId('date').textContent = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-  byId('all').setAttribute('aria-pressed',String(!person));
-  byId('heading').textContent = person ? person.name : tab === 'Wall' ? 'Resident wall' : tab + ' · All residents';
-  byId('identity').querySelector('.face')?.remove();
-  if (person) byId('identity').prepend(portrait(selected));
-  byId('subtitle').textContent = person ? 'Age ' + person.age : tab === 'Wall' ? 'Check morning and evening medicines below. Open a profile to read a resident’s history, see appointments or record care.' : 'Shift handover';
+  byId('all').setAttribute('aria-pressed',String(!person && tab === 'Wall'));
+  const identity = byId('identity');
+  identity.querySelector('.face')?.remove();
+  let heading = tab + ' · All residents';
+  let subtitle = 'Shift handover';
+  if (person) {
+    identity.prepend(portrait(selected));
+    heading = person.name;
+    subtitle = 'Age ' + person.age;
+  } else if (tab === 'Wall') {
+    heading = 'Resident wall';
+    subtitle = 'Check medicines below. Open a profile for history, appointments or care records.';
+  } else if (tab === 'Settings') {
+    heading = 'Manage residents';
+    subtitle = appName;
+  }
+  byId('heading').textContent = heading;
+  byId('subtitle').textContent = subtitle;
   byId('edit').hidden = !person;
-  byId('add').hidden = section === 'Wall';
-  byId('roster').replaceChildren(...people.map(residentCard));
+  const hasResidents = people.some(person => !person.archived);
+  byId('add').hidden = !hasResidents || section === 'Wall' || section === 'Settings';
+  byId('roster').replaceChildren(...people.flatMap((person,index) => person.archived ? [] : [residentCard(person,index)]));
   const tabs = byId('tabs');
   tabs.replaceChildren();
   const wall = byId('wall');
@@ -216,7 +279,9 @@ function render() {
   const day = wallDate || now().slice(0,10);
   byId('wallDate').value = day;
   wall.replaceChildren();
+  if (!wall.hidden && !hasResidents) wall.append(button('Add your first resident',() => editProfile(-1),'primary'));
   if (!wall.hidden) people.forEach((resident,index) => {
+    if (resident.archived) return;
     const tile = button('',() => choose(index));
     tile.setAttribute('aria-label','Open profile for ' + resident.name);
     tile.append(portrait(index),element('strong',resident.name),element('span','Age ' + resident.age,'meta'));
@@ -224,6 +289,7 @@ function render() {
     const card = element('div','','wallCard');
     const rounds = Residence.wallRounds(resident,day);
     card.append(tile,roundSummary('Morning',rounds.Morning),roundSummary('Evening',rounds.Evening));
+    addStockReview(card,resident,index,true);
     wall.append(card);
   });
   const labels = person ? ['Overview','Medical history','Medications','Symptom support','Family','Calendar','Handover']
@@ -263,14 +329,15 @@ function render() {
         profile.append(detail);
       }
     }
+    if (!printing && ['Overview','Medical history'].includes(section)) showAppearance(person);
     const visibleFields = printing ? Object.keys(profileFields).slice(2) : fields[tab] || [];
     for (const field of visibleFields) {
       const detail = element('div','');
-      detail.append(element('b',profileFields[field]),person[field]);
+      detail.append(element('b',profileFields[field]),person[field] || 'Not recorded');
       profile.append(detail);
     }
   }
-  const rows = people.flatMap((resident,index) => selected < 0 || selected === index ?
+  const rows = people.flatMap((resident,index) => !resident.archived && (selected < 0 || selected === index) ?
     resident.entries.map((entry,position) => ({entry,index,position})) : []);
   const open = rows.filter(row => Residence.active(row.entry)).sort((a,b) => a.entry.when.localeCompare(b.entry.when));
   const closed = rows.filter(row => !Residence.active(row.entry)).sort((a,b) => b.entry.recorded.localeCompare(a.entry.recorded));
@@ -279,6 +346,7 @@ function render() {
   const tasks = open.filter(row => row.entry.kind === 'Task');
   const lists = byId('lists');
   lists.replaceChildren();
+  if (section === 'Settings') manageResidents(lists);
   if (section === 'Medical history' && person && !previous) historyPanel(person);
   function group(label,items) {
     const panel = element('section','');
@@ -305,6 +373,7 @@ function render() {
       (printing || !dateFilter || entry.when.startsWith(dateFilter)) && (section !== 'Family' || entry.kind === 'Family')));
   }
   if (section === 'Medications') {
+    if (person) addStockReview(lists,person,selected,false);
     lists.append(element('p','Fictional scheduled checks only. Times shown are sample record times on this device. Use the authorised medicines administration record (MAR) for actual administration.','meta'));
     for (const period of ['Morning','Afternoon','Evening','Night']) {
       const items = checks.filter(row => Residence.round(row.entry.when) === period);
@@ -359,10 +428,12 @@ function openEditor(index, title, submit, change) {
       await navigator.locks.request(key, () => {
         if (localStorage.getItem(key) !== original) throw Error('Another tab saved a change. Close this form and reload before continuing.');
         const next = change(structuredClone(people),data);
-        const encoded = JSON.stringify(next);
+        const nextName = data.appName?.trim() || appName;
+        const encoded = JSON.stringify(nextName === 'After Visit' ? next : {appName:nextName,people:next});
         localStorage.setItem(key,encoded);
         snapshot = encoded;
         people = next;
+        appName = nextName;
       });
       byId('editor').close();
       render();
@@ -387,19 +458,83 @@ byId('editor').onclose = () => {
 byId('print').onclick = () => window.print();
 window.onbeforeprint = () => { printing = true; render(); };
 window.onafterprint = () => { printing = false; render(); };
-byId('edit').onclick = () => {
-  const index = selected;
-  openEditor(index,'Edit profile','Save profile',(next,data) => {
-    for (const field of Object.keys(profileFields)) next[index][field] = data[field].trim();
+byId('manage').onclick = () => {
+  selected = -1;
+  tab = 'Settings';
+  render();
+  byId('heading').focus();
+  window.scrollTo(0,0);
+};
+function manageResidents(panel) {
+  const tools = element('div','','management');
+  tools.append(button('Add resident',() => editProfile(-1),'primary'),
+    button('Rename app',() => {
+      openEditor(-1,'Rename staff app','Save name',next => next);
+      input('appName','App name',appName).maxLength = 40;
+      present();
+    }));
+  panel.append(tools,element('p','Changes are saved in this browser. Use fictional details only.','meta'));
+  for (const archived of [false,true]) {
+    const group = element('section','');
+    group.append(element('h2',archived ? 'Archived residents' : 'Active residents'));
+    people.forEach((person,index) => {
+      if (Boolean(person.archived) !== archived) return;
+      const row = element('article','');
+      row.append(portrait(index),element('strong',person.name,'info'));
+      if (!archived) row.append(button('Edit',() => editProfile(index)));
+      const action = archived ? 'Restore' : 'Archive';
+      row.append(button(action,() => {
+        openEditor(index,action + ' ' + person.name + '?',action,(next) => {
+          next[index].archived = !archived;
+          return next;
+        });
+        byId('fields').append(element('p',archived ? 'Return this profile and its records to the wall and shared views.' :
+          'Remove this resident from the wall and shared views. You can restore their records here later.'));
+        present();
+      }));
+      group.append(row);
+    });
+    if (group.children.length > 1) panel.append(group);
+  }
+}
+byId('edit').onclick = () => editProfile(selected);
+function editProfile(index) {
+  const adding = index === -1;
+  const person = people[index] || {};
+  const appearance = previous ? person.appearance || {} : Residence.appearance(person,index);
+  openEditor(index,adding ? 'Add resident' : 'Edit profile','Save profile',(next,data) => {
+    const name = data.name.trim().toLowerCase();
+    if ((adding || name !== person.name.toLowerCase()) && next.some((other,i) => i !== index && other.name.toLowerCase() === name)) {
+      throw Error('Use a distinct name or restore the existing archived profile.');
+    }
+    const target = adding ? next.push({entries:[]}) - 1 : index;
+    const edits = {};
+    for (const field of Object.keys(appearanceFields)) {
+      const value = data[field].trim();
+      if (value && units[field] && !(Number(value) > 0)) throw Error('Enter a positive measurement or leave it blank.');
+      edits[field] = value;
+    }
+    const changed = Object.keys(edits).some(field => edits[field] !== (appearance[field] || ''));
+    if (adding || changed) next[target].appearance = edits;
+    if (!previous) next[target].stock = [...new Set(data.stock.split(/\r?\n/).map(item => item.trim()).filter(Boolean))];
+    for (const field of Object.keys(profileFields)) next[target][field] = data[field].trim();
     return next;
   });
   for (const [field,label] of Object.entries(profileFields)) {
-    const control = input(field,label,people[index][field],{long:['conditions','history','support','medication'].includes(field)});
+    const control = input(field,label,person[field] || '',{optional:!['name','age'].includes(field),long:['conditions','history','support','medication'].includes(field)});
     if (field === 'age') Object.assign(control,{type:'number',min:'18',max:'120'});
   }
+  byId('fields').append(element('h3','Physical appearance'));
+  for (const [field,label] of Object.entries(appearanceFields)) {
+    const unit = units[field];
+    const control = input(field,unit ? label + ' (' + unit + ')' : label,appearance[field] || '',
+      {optional:true,long:!unit,type:unit ? 'number' : 'text'});
+    if (unit) Object.assign(control,{min:'0.1',step:'0.1'});
+  }
+  if (!previous) input('stock','Daily stock review · one name per line',adding ? '' : Residence.stockReview(person,index).join('\n'),{long:true,optional:true});
   byId('fields').append(element('p','Changing the medicine list keeps existing scheduled checks and past entries.','meta'));
   present();
-};
+}
 byId('add').onclick = () => {
   openEditor(selected,'Add an entry','Save entry',(next,data) => {
     const person = next[Number(data.resident)];
@@ -413,7 +548,9 @@ byId('add').onclick = () => {
     return next;
   });
   const resident = input('resident','Resident','',{values:['']});
-  people.forEach((person,index) => resident.add(new Option(person.name,String(index))));
+  people.forEach((person,index) => {
+    if (!person.archived) resident.add(new Option(person.name,String(index)));
+  });
   if (selected >= 0) resident.value = String(selected);
   const defaults = {Medications:'Medicine',Calendar:'GP',Family:'Family',Handover:'Note'};
   const kind = input('kind','Type',defaults[tab] || 'Task',{values:['Task','Note','Medicine','GP','Doctor','Hospital','Family','Other visit']});
@@ -448,8 +585,8 @@ function editOutcome(index,position) {
   present();
 }
 byId('reset').onclick = () => {
-  openEditor(-1,'Reset all five fictional profiles?','Reset all records',() => Residence.example());
-  byId('fields').append(element('p','This replaces every local profile, entry and staff note with a fresh example for today.'));
+  openEditor(-1,'Replace all residents with the five demo profiles?','Reset all records',() => Residence.example());
+  byId('fields').append(element('p','This replaces every active and archived profile, entry and staff note with a fresh example for today.'));
   present();
 };
 window.addEventListener('storage',event => {
@@ -464,4 +601,5 @@ try {
   byId('notice').textContent = 'The demo records could not be opened. Check browser storage access before using this page.';
   byId('add').disabled = true;
   byId('reset').disabled = true;
+  byId('manage').disabled = true;
 }
